@@ -1,0 +1,50 @@
+import { useEffect } from 'react';
+
+interface SeoProps {
+  readonly title: string;
+  readonly description: string;
+  readonly canonicalPath: string;
+  readonly language?: 'es' | 'en';
+  readonly jsonLd?: Record<string, unknown>;
+}
+
+export default function Seo({ title, description, canonicalPath, language = 'es', jsonLd }: SeoProps) {
+  useEffect(() => {
+    document.title = title;
+    document.documentElement.lang = language;
+
+    const setMeta = (name: string, content: string) => {
+      let element = document.head.querySelector(`meta[name="${name}"]`);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute('name', name);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', content);
+    };
+
+    setMeta('description', description);
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', `https://www.brokermikecr.com${canonicalPath}`);
+
+    let script = document.head.querySelector('script[data-seo-jsonld]');
+    if (jsonLd) {
+      if (!script) {
+        script = document.createElement('script');
+        script.setAttribute('type', 'application/ld+json');
+        script.setAttribute('data-seo-jsonld', 'true');
+        document.head.appendChild(script);
+      }
+      script.textContent = JSON.stringify(jsonLd);
+    } else if (script) {
+      script.remove();
+    }
+  }, [canonicalPath, description, jsonLd, language, title]);
+
+  return null;
+}

@@ -6,6 +6,7 @@ import SiteMap from './pages/SiteMap';
 import LegalNotice from './pages/LegalNotice';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import CookiesPolicy from './pages/CookiesPolicy';
+import PropertyDetail from './pages/PropertyDetail';
 import { trackPageView } from './utils/analytics';
 
 function AnalyticsRouteTracker() {
@@ -35,6 +36,8 @@ function App() {
         <Route path="/en/legal-notice" element={<LegalNotice />} />
         <Route path="/en/privacy" element={<PrivacyPolicy />} />
         <Route path="/en/cookies" element={<CookiesPolicy />} />
+        <Route path="/propiedades/:propertyId" element={<PropertyDetail />} />
+        <Route path="/en/properties/:propertyId" element={<PropertyDetail />} />
       </Routes>
     </Router>
   );

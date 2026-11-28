@@ -15,6 +15,16 @@
 
 	respond /health 200
 
+	@crawlerFiles path /robots.txt /sitemap.xml
+	handle @crawlerFiles {
+		file_server
+	}
+
+	@spaRoutes path / /catalogo /mapa-del-sitio /aviso-legal /privacidad /cookies /en /en/catalog /en/site-map /en/legal-notice /en/privacy /en/cookies
+	handle @spaRoutes {
+		try_files {path} {path}.html {path}/index.html /index.html
+		file_server
+	}
+
 	file_server
-	try_files {path} {path}.html {path}/index.html /index.html
 }

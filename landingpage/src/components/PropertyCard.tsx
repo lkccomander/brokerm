@@ -173,7 +173,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         </div>
       )}
       <div className="p-8">
-        <h3 className="font-headline text-xl font-bold text-on-surface mb-2">{localizedTitle}</h3>
+        <h3 className="font-headline text-xl font-bold text-on-surface mb-2"><Link className="hover:text-primary" to={localizePath(`/propiedades/${property.id}`, `/en/properties/${property.id}`)}>{localizedTitle}</Link></h3>
+        <Link className="text-xs font-bold uppercase tracking-wide text-primary" to={localizePath(`/propiedades/${property.id}`, `/en/properties/${property.id}`)}>{isEnglish ? 'View property details' : 'Ver detalles de la propiedad'}</Link>
         <p className="text-tertiary text-sm mb-6 flex items-center gap-1">
           <span className="material-symbols-outlined text-base">location_on</span> {localizedLocation}
         </p>
