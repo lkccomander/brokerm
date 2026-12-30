@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
+import type { SearchLocationOption } from '../utils/catalogSearch';
 
 export interface CatalogHeaderProps {
   readonly onFilterChange?: (filter: string) => void;
@@ -10,6 +11,9 @@ export interface CatalogHeaderProps {
     readonly venta: number;
     readonly bodegas: number;
   };
+  readonly locationOptions?: readonly SearchLocationOption[];
+  readonly selectedLocation?: string;
+  readonly onLocationChange?: (location: string) => void;
   readonly className?: string;
 }
 
@@ -17,6 +21,9 @@ export const CatalogHeader: React.FC<CatalogHeaderProps> = ({
   onFilterChange,
   activeFilter = 'todas',
   counts,
+  locationOptions = [],
+  selectedLocation = 'todas',
+  onLocationChange,
   className = '' 
 }) => {
   const { isEnglish, localizePath } = useSiteLanguage();
@@ -39,7 +46,9 @@ export const CatalogHeader: React.FC<CatalogHeaderProps> = ({
           <div className="flex gap-4">
             <button 
               className="flex items-center gap-2 px-6 py-3 rounded-xl border border-surface-container hover:border-primary text-on-surface font-semibold font-body bg-surface-container-lowest transition-all shadow-sm cursor-pointer"
-              onClick={() => onFilterChange?.(activeFilter)}
+              type="button"
+              onClick={() => document.getElementById('catalog-location-filter')?.focus()}
+              aria-controls="catalog-location-filter"
             >
               <span className="material-symbols-outlined text-xl">tune</span>
               {counts ? `${isEnglish ? 'Filters' : 'Filtros'} (${counts[activeFilter]})` : isEnglish ? 'Filters' : 'Filtros'}
@@ -71,6 +80,25 @@ export const CatalogHeader: React.FC<CatalogHeaderProps> = ({
               </button>
             );
           })}
+        </div>
+
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
+          <label htmlFor="catalog-location-filter" className="text-sm font-semibold text-tertiary font-body">
+            {isEnglish ? 'Location' : 'Ubicación'}
+          </label>
+          <select
+            id="catalog-location-filter"
+            className="w-full sm:w-auto min-w-64 px-4 py-3 rounded-xl border border-surface-container bg-surface-container-lowest text-on-surface font-medium font-body outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+            value={selectedLocation || 'todas'}
+            onChange={(event) => onLocationChange?.(event.target.value)}
+            aria-label={isEnglish ? 'Filter by location' : 'Filtrar por ubicación'}
+          >
+            {locationOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
     </section>

@@ -1,16 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import TopNavBar from '../components/TopNavBar';
 import CatalogHeader from '../components/CatalogHeader';
 import CatalogGrid from '../components/CatalogGrid';
 import Footer from '../components/Footer';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
-import { isCatalogCategoryFilter, matchesBudget, matchesSearchLocation } from '../utils/catalogSearch';
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
+import {
+  buildLocationOptions,
+  isCatalogCategoryFilter,
+  matchesBudget,
+  matchesSearchLocation,
+} from '../utils/catalogSearch';
+import type { PropertyCategoryFilter } from '../utils/catalogSearch';
 
 export default function Catalog() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { isEnglish } = useSiteLanguage();
   const { catalogProperties } = usePublishedCatalog();
-  const [activeFilter, setActiveFilter] = useState<'todas' | 'alquiler' | 'venta' | 'bodegas'>('todas');
+  const [activeFilter, setActiveFilter] = useState<PropertyCategoryFilter>('todas');
   const selectedLocation = useMemo(() => {
     const params = new URLSearchParams(location.search);
     return params.get('ubicacion')?.trim() ?? '';
@@ -19,6 +28,25 @@ export default function Catalog() {
     const params = new URLSearchParams(location.search);
     return params.get('presupuesto')?.trim() ?? '';
   }, [location.search]);
+
+  const locationOptions = useMemo(
+    () => buildLocationOptions(catalogProperties, 'todas', isEnglish),
+    [catalogProperties, isEnglish]
+  );
+
+  const updateQueryParam = (key: string, value: string) => {
+    const params = new URLSearchParams(location.search);
+    if (!value || value === 'todas') {
+      params.delete(key);
+    } else {
+      params.set(key, value);
+    }
+
+    navigate({
+      pathname: location.pathname,
+      search: params.toString() ? `?${params.toString()}` : '',
+    }, { replace: true });
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -59,7 +87,18 @@ export default function Catalog() {
   return (
     <>
       <TopNavBar />
-      <CatalogHeader activeFilter={activeFilter} counts={counts} onFilterChange={(filter) => setActiveFilter(filter as 'todas' | 'alquiler' | 'venta' | 'bodegas')} />
+      <CatalogHeader
+        activeFilter={activeFilter}
+        counts={counts}
+        locationOptions={locationOptions}
+        selectedLocation={selectedLocation || 'todas'}
+        onFilterChange={(filter) => {
+          const nextFilter = isCatalogCategoryFilter(filter) ? filter : 'todas';
+          setActiveFilter(nextFilter);
+          updateQueryParam('tipo', nextFilter);
+        }}
+        onLocationChange={(nextLocation) => updateQueryParam('ubicacion', nextLocation)}
+      />
       <CatalogGrid properties={filteredProperties} hasActiveSearchFilters={hasSearchFilters} />
       <Footer />
     </>

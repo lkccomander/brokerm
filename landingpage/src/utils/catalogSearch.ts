@@ -26,6 +26,8 @@ const LOCATION_PRESETS: LocationPreset[] = [
   { key: 'desamparados', labelEs: 'Desamparados', labelEn: 'Desamparados', keywords: ['desamparados'] },
   { key: 'santa-ana', labelEs: 'Santa Ana', labelEn: 'Santa Ana', keywords: ['santa ana', 'villa real'] },
   { key: 'san-jose', labelEs: 'San José', labelEn: 'San Jose', keywords: ['san jose', 'san josé', 'sabana', 'nucleo sabana', 'núcleo sábana'] },
+  { key: 'guanacaste', labelEs: 'Guanacaste', labelEn: 'Guanacaste', keywords: ['guanacaste', 'nosara'] },
+  { key: 'limon', labelEs: 'Limón', labelEn: 'Limon', keywords: ['limon', 'limón', 'guapiles', 'guápiles'] },
   { key: 'puntarenas', labelEs: 'Puntarenas', labelEn: 'Puntarenas', keywords: ['puntarenas'] },
   { key: 'ubicacion-por-confirmar', labelEs: 'Ubicación por Confirmar', labelEn: 'Location TBD', keywords: ['ubicacion por confirmar', 'ubicación por confirmar'] },
 ];
@@ -155,6 +157,20 @@ export function inferSearchLocationKey(location: string) {
   return normalizeText(compact).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'ubicacion-por-confirmar';
 }
 
+function normalizeStoredLocationKey(value: string) {
+  return normalizeText(value).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function resolveSearchLocationKey(property: Property) {
+  const inferredKey = inferSearchLocationKey(property.location);
+  if (inferredKey !== 'ubicacion-por-confirmar') {
+    return inferredKey;
+  }
+
+  const storedKey = property.searchLocationKey?.trim();
+  return storedKey ? normalizeStoredLocationKey(storedKey) : inferredKey;
+}
+
 export function inferSearchLocationLabel(location: string, isEnglish: boolean) {
   const key = inferSearchLocationKey(location);
   const preset = LOCATION_PRESETS.find((item) => item.key === key);
@@ -168,16 +184,19 @@ export function inferSearchLocationLabel(location: string, isEnglish: boolean) {
 
 export function buildLocationOptions(
   properties: Property[],
-  category: Exclude<PropertyCategoryFilter, 'todas'>,
+  category: PropertyCategoryFilter,
   isEnglish: boolean,
 ): SearchLocationOption[] {
   const options = new Map<string, string>();
 
   properties
-    .filter((property) => property.category === category && property.status === 'disponible')
+    .filter((property) => (category === 'todas' || property.category === category) && property.status === 'disponible')
     .forEach((property) => {
-      const key = property.searchLocationKey?.trim() || inferSearchLocationKey(property.location);
-      const label = inferSearchLocationLabel(property.location, isEnglish);
+      const key = resolveSearchLocationKey(property);
+      const preset = LOCATION_PRESETS.find((item) => item.key === key);
+      const label = preset
+        ? (isEnglish ? preset.labelEn : preset.labelEs)
+        : inferSearchLocationLabel(property.location, isEnglish);
       if (!options.has(key)) {
         options.set(key, label);
       }
@@ -246,7 +265,7 @@ export function matchesSearchLocation(property: Property, locationKey: string) {
     return true;
   }
 
-  return (property.searchLocationKey?.trim() || inferSearchLocationKey(property.location)) === locationKey;
+  return resolveSearchLocationKey(property) === normalizeStoredLocationKey(locationKey);
 }
 
 export function matchesBudget(property: Property, budgetValue: string) {
