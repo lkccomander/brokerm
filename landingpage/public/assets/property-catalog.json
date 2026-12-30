@@ -28,7 +28,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DhRZlGGRGt0/",
       "translations": {
         "en": {
@@ -74,7 +74,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/Dgi2O0hhe6O/",
       "translations": {
         "en": {
@@ -120,7 +120,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgaeoBDxy6u/",
       "translations": {
         "en": {
@@ -166,7 +166,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgYhh1AxfWW/",
       "translations": {
         "en": {
@@ -212,7 +212,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgMCbGoRkoM/",
       "translations": {
         "en": {
@@ -1434,7 +1434,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": true,
+      "featured": false,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfFzwT4PluZ/",
       "translations": {
         "en": {
@@ -1480,7 +1480,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": true,
+      "featured": false,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DecS_EmRPZn/",
       "translations": {
         "en": {
@@ -1526,7 +1526,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": true,
+      "featured": false,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfFoDM4Bw6o/",
       "translations": {
         "en": {
@@ -1664,7 +1664,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfgYOxCxpMg/",
       "translations": {
         "en": {
@@ -6853,144 +6853,6 @@
   ],
   "featuredProperties": [
     {
-      "id": "prop-165",
-      "category": "alquiler",
-      "status": "disponible",
-      "title": "Apartamento tipo loft en Torres de Heredia",
-      "location": "Torres de Heredia, Heredia",
-      "price": 1200,
-      "priceLabel": "$1200 USD / mes",
-      "beds": 0,
-      "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/878749804_17992111338026180_7714692945746262800_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=2r3fXJfNK30Q7kNvwG1ykGP&_nc_oc=AdrJSMoICDPld4dpuqS2oftdpTYZd0AY7zZhqw7nktRC3YDLMt-7yoK1Tt3OGFv82c4&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=_hO4aTXgDP90msk8-d1IXw&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQaFTYuZdTNoHurv6SkRQfoajhf7cmbtOcyUm8uex3yjXw&oe=6B3B438A",
-      "details": [
-        "🍀Cocina",
-        "🍀Sala",
-        "🍀Comedor",
-        "🍀Cuarto de pilas",
-        "🍀Habitación en la planta baja",
-        "🍀Segunda planta puede servir de habitación, oficina, sala de TV"
-      ],
-      "badge": {
-        "text": "SE ALQUILA",
-        "variant": "primary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfFzwT4PluZ/",
-      "translations": {
-        "en": {
-          "title": "Loft apartment in Torres de Heredia",
-          "location": "Torres de Heredia, Heredia",
-          "priceLabel": "$1200 USD / month",
-          "details": [
-            "Kitchen",
-            "Living room",
-            "Dining room",
-            "Laundry room",
-            "Ground-floor bedroom",
-            "The upper floor can be used as a bedroom, office or TV room"
-          ],
-          "badgeText": "FOR RENT"
-        }
-      },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-166",
-      "category": "venta",
-      "status": "disponible",
-      "title": "Lote de 305 m² en Condominio Francosta",
-      "location": "Condominio Francosta, Ulloa de Heredia",
-      "price": 0,
-      "priceLabel": "Consultar precio",
-      "beds": 0,
-      "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/848255772_17989729563026180_2391270188512050804_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ecyD4UD-ZhkQ7kNvwGPr7Eo&_nc_oc=AdrVy_PqvNTCv4pzDKfQqx_JkBpz_GzqbHnDGrgc4EzDEqB9k4yUP4Gj2ObLZv0ySTY&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=7L5eobILDkeVev6g2bNgpA&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQa0uitoNo0mcTL0VeJ2MozMcflLo3ONDN5t4oqycB0mKw&oe=6B3B3E32",
-      "details": [
-        "🏡 ¡Viví en Condominio Francosta, Barreal de Heredia! 🌿",
-        "Descubrí un estilo de vida que combina seguridad, comodidad, naturaleza y diversión para toda la familia.",
-        "✨ Amenidades y beneficios:",
-        "🔐 Seguridad 24/7 y acceso controlado.",
-        "🏋️ Gimnasio.",
-        "🎾 Canchas deportivas: tenis, fútbol 5 y baloncesto."
-      ],
-      "badge": {
-        "text": "SE VENDE",
-        "variant": "secondary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DecS_EmRPZn/",
-      "translations": {
-        "en": {
-          "title": "305 m² lot in Condominio Francosta",
-          "location": "Condominio Francosta, Ulloa de Heredia",
-          "priceLabel": "Price on request",
-          "details": [
-            "🏡 Live in Condominio Francosta, Barreal de Heredia! 🌿",
-            "Discover a lifestyle combining security, comfort, nature and fun for the whole family.",
-            "✨ Amenities and benefits:",
-            "🔐 24/7 security and controlled access.",
-            "🏋️ Gym.",
-            "🎾 Sports courts: tennis, five-a-side soccer and basketball."
-          ],
-          "badgeText": "FOR SALE"
-        }
-      },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-167",
-      "category": "venta",
-      "status": "disponible",
-      "title": "Propiedad comercial de 3072 m² en San Rafael Abajo de Desamparados",
-      "location": "San Rafael Abajo, Desamparados, San José",
-      "price": 0,
-      "priceLabel": "Consultar precio",
-      "beds": 0,
-      "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/871688610_17992101804026180_3092004251651201409_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=100&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=xhWzsjxnDD4Q7kNvwHE99fg&_nc_oc=Adq0tqfNAtphUjO_qn8jGvNBPEaClKsreEvFZB1GfkeKPfqVLsN-fQk5iIvGegaOWrQ&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=OBCf200wKpEDyIV6O6Mn5Q&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQbDh5ZPtUj0gfRhUblhzGIU9sdUECIfsgsYm2BFVPgsMA&oe=6B3B2843",
-      "details": [
-        "🍀Uso de suelo comercial",
-        "🍀 REQUISITOS COMERCIAL",
-        "Altura Máxima 4 Pisos Cobertura 70% Área Verde 10%",
-        "Retiro Frontal 5.50 mts Estacionamiento 1/30m² de construcción Línea Construcción Define MOPT",
-        "🍀Disponibilidad de agua (ya tiene medidor)",
-        "🍀Todo está al día"
-      ],
-      "badge": {
-        "text": "SE VENDE",
-        "variant": "secondary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfFoDM4Bw6o/",
-      "translations": {
-        "en": {
-          "title": "3072 m² commercial property in San Rafael Abajo de Desamparados",
-          "location": "San Rafael Abajo, Desamparados, San José",
-          "priceLabel": "Price on request",
-          "details": [
-            "Commercial zoning",
-            "Commercial requirements",
-            "Maximum height: 4 floors; building coverage: 70%; green space: 10%.",
-            "Front setback: 5.50 m; parking: 1 space per 30 m² of construction; building line defined by MOPT.",
-            "Water service available (meter already installed)",
-            "All documentation is up to date"
-          ],
-          "badgeText": "FOR SALE"
-        }
-      },
-      "searchLocationKey": "desamparados"
-    },
-    {
       "id": "prop-168",
       "category": "venta",
       "status": "disponible",
@@ -7129,55 +6991,11 @@
       "searchLocationKey": "heredia"
     },
     {
-      "id": "prop-70",
-      "category": "venta",
-      "status": "disponible",
-      "title": "Casa en Villa Real Santa Ana.",
-      "location": "Condominio Villa Real, Santa Ana, San José",
-      "price": 1900000,
-      "priceLabel": "$1 900 000 USD",
-      "beds": 0,
-      "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.75761-15/483155554_17922693942026180_5453058376412134691_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=w74DxzoXK10Q7kNvwEZUMJo&_nc_oc=AdqKnCyRe8bppXWliCq43JXNttOjYlI7kxb4BoD451GqBvXkp2USEYgFCRIbzoLj4Xk&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=SEEwqg0vVJxzdcVE6B6ddw&_nc_ss=7f789&_nc_ct=FQQlFBUKLDwVChUEAAAA&oh=00_AQYb0qEgo11YT0SZF2pgobZT4ycMnipiLGK7Gj-UmAWHwg&oe=6B3B38F2",
-      "details": [
-        "Estás 2 casas se encuentran en uno de los condominios más exclusivos de Costa Rica",
-        "con excelentes vistas",
-        "rodeado de naturaleza.",
-        "Están construidas en un terreno de 2078m2",
-        "cada casa tiene una construcción aproximada de 450m2"
-      ],
-      "badge": {
-        "text": "SE VENDE",
-        "variant": "secondary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/p/DHBTML7xtwF/",
-      "translations": {
-        "en": {
-          "title": "House in Villa Real, Santa Ana",
-          "location": "Condominio Villa Real, Santa Ana, San José",
-          "priceLabel": "$1 900 000 USD",
-          "details": [
-            "These two houses are located in one of Costa Rica’s most exclusive gated communities.",
-            "With excellent views.",
-            "Surrounded by nature.",
-            "They sit on a 2,078 m² lot.",
-            "Each house has approximately 450 m² of construction."
-          ],
-          "badgeText": "FOR SALE"
-        }
-      },
-      "searchLocationKey": "san-jose"
-    },
-    {
       "id": "prop-171",
       "category": "alquiler",
       "status": "disponible",
       "title": "Propiedad en Alquiler",
-      "location": "Ubicación por confirmar",
+      "location": "El Roble de Heredia, Heredia",
       "price": 0,
       "priceLabel": "Consultar precio / mes",
       "beds": 0,
@@ -7196,20 +7014,20 @@
       "translations": {
         "en": {
           "title": "Property for Rent",
-          "location": "Location to be confirmed",
+          "location": "El Roble de Heredia, Heredia",
           "priceLabel": "Price on request / month",
           "details": [],
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "ubicacion-por-confirmar"
+      "searchLocationKey": "heredia"
     },
     {
       "id": "prop-172",
       "category": "venta",
       "status": "disponible",
       "title": "Propiedad en Venta",
-      "location": "Ubicación por confirmar",
+      "location": "Torres de Heredia, Heredia",
       "price": 110000,
       "priceLabel": "$110,000 USD",
       "beds": 0,
@@ -7235,7 +7053,7 @@
       "translations": {
         "en": {
           "title": "Property for Sale",
-          "location": "Location to be confirmed",
+          "location": "Torres de Heredia, Heredia",
           "priceLabel": "$110,000 USD",
           "details": [
             "The apartment is on the 12th floor and offers sunset views.",
@@ -7248,10 +7066,8 @@
           "badgeText": "FOR SALE"
         }
       },
-      "searchLocationKey": "ubicacion-por-confirmar"
-    }
-  ],
-  "catalogProperties": [
+      "searchLocationKey": "heredia"
+    },
     {
       "id": "prop-173",
       "category": "alquiler",
@@ -7278,7 +7094,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DhRZlGGRGt0/",
       "translations": {
         "en": {
@@ -7324,7 +7140,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/Dgi2O0hhe6O/",
       "translations": {
         "en": {
@@ -7370,7 +7186,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgaeoBDxy6u/",
       "translations": {
         "en": {
@@ -7416,7 +7232,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgYhh1AxfWW/",
       "translations": {
         "en": {
@@ -7462,7 +7278,329 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgMCbGoRkoM/",
+      "translations": {
+        "en": {
+          "title": "Loft-style apartment in Torres de Heredia",
+          "location": "Torres de Heredia, Heredia",
+          "priceLabel": "$1200 USD / month",
+          "details": [
+            "Kitchen",
+            "Living room",
+            "Dining room",
+            "Laundry room",
+            "Ground-floor bedroom",
+            "The second floor can be used as a bedroom, office, or TV room"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-178",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Apartamento 1 Habitación",
+      "location": "Torres de Heredia, Heredia",
+      "price": 1000,
+      "priceLabel": "$1000 USD / mes",
+      "beds": 1,
+      "baths": 1,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/892848297_17993456301026180_3485050388404118231_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=nXzycFa926MQ7kNvwES1ONO&_nc_oc=Adqomd0cbEUKqd6_d3bUYeDfUWirCjMJ3ophEmzNFX3oG5Req76Lz3USkHJc-vRTQAE&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=_kMZlXiO3idXa38-S9jfLA&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQaK9-WlIvt3Wn-EhcWiKYgVzanYaFy47wWEBXxdNHnEqQ&oe=6B3B324C",
+      "details": [
+        "El precio del apartamento incluye parqueo bajo techo y la cuota de condominio.",
+        "🍀Piscina",
+        "🍀Gimnasio",
+        "🍀Área de BBQ",
+        "🍀Áreas verdes",
+        "🍀Parque para mascotas"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfgYOxCxpMg/",
+      "translations": {
+        "en": {
+          "title": "Apartment 1 Bedroom",
+          "location": "Torres de Heredia, Heredia",
+          "priceLabel": "$1000 USD / month",
+          "details": [
+            "The apartment price includes covered parking and the condominium fee.",
+            "Swimming pool",
+            "Gym",
+            "BBQ area",
+            "Green areas",
+            "Dog park"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-70",
+      "category": "venta",
+      "status": "disponible",
+      "title": "Casa en Villa Real Santa Ana.",
+      "location": "Condominio Villa Real, Santa Ana, San José",
+      "price": 1900000,
+      "priceLabel": "$1 900 000 USD",
+      "beds": 0,
+      "baths": 0,
+      "image": "https://scontent.cdninstagram.com/v/t51.75761-15/483155554_17922693942026180_5453058376412134691_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=w74DxzoXK10Q7kNvwEZUMJo&_nc_oc=AdqKnCyRe8bppXWliCq43JXNttOjYlI7kxb4BoD451GqBvXkp2USEYgFCRIbzoLj4Xk&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=SEEwqg0vVJxzdcVE6B6ddw&_nc_ss=7f789&_nc_ct=FQQlFBUKLDwVChUEAAAA&oh=00_AQYb0qEgo11YT0SZF2pgobZT4ycMnipiLGK7Gj-UmAWHwg&oe=6B3B38F2",
+      "details": [
+        "Estás 2 casas se encuentran en uno de los condominios más exclusivos de Costa Rica",
+        "con excelentes vistas",
+        "rodeado de naturaleza.",
+        "Están construidas en un terreno de 2078m2",
+        "cada casa tiene una construcción aproximada de 450m2"
+      ],
+      "badge": {
+        "text": "SE VENDE",
+        "variant": "secondary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/p/DHBTML7xtwF/",
+      "translations": {
+        "en": {
+          "title": "House in Villa Real, Santa Ana",
+          "location": "Condominio Villa Real, Santa Ana, San José",
+          "priceLabel": "$1 900 000 USD",
+          "details": [
+            "These two houses are located in one of Costa Rica’s most exclusive gated communities.",
+            "With excellent views.",
+            "Surrounded by nature.",
+            "They sit on a 2,078 m² lot.",
+            "Each house has approximately 450 m² of construction."
+          ],
+          "badgeText": "FOR SALE"
+        }
+      },
+      "searchLocationKey": "san-jose"
+    }
+  ],
+  "catalogProperties": [
+    {
+      "id": "prop-173",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Apartamento 1 Habitación · Amoblado",
+      "location": "Heredia, BeCariari (Real Cariari)",
+      "price": 1200,
+      "priceLabel": "$1200 USD / mes",
+      "beds": 1,
+      "baths": 1,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/972344595_17998477326026180_77844047711253982_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=FX44_RXBVYIQ7kNvwGd74gV&_nc_oc=AdrhtTHBvD3miPCdpENFfc9lD7GejlxAwcQjjwuyMCdCtlWJQW2W33jh6sEUmgFkWzU&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=kZG9OO65VGT76TMI4BPciQ&_nc_ss=7e789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQYLk1K4jK6F9FMUErzZJkPM3fem8qK2CE-BRaA5h4TnVw&oe=6B3B4139",
+      "details": [
+        "🍀Full amoblado y equipado",
+        "🍀Esquinero",
+        "🍀1 habitacion",
+        "🍀1 estacionamiento bajo techo",
+        "🍀tipo estudio",
+        "🍀Piscina"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DhRZlGGRGt0/",
+      "translations": {
+        "en": {
+          "title": "Apartment 1 Bedroom · Furnished",
+          "location": "Heredia, BeCariari (Real Cariari)",
+          "priceLabel": "$1200 USD / month",
+          "details": [
+            "Fully furnished and equipped",
+            "Corner unit",
+            "1 bedroom",
+            "1 covered parking space",
+            "Studio layout",
+            "Swimming pool"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-174",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Apartamento 2 Habitaciones · con Balcón",
+      "location": "Torres de Heredia (Khaya Ruta 1)",
+      "price": 460000,
+      "priceLabel": "₡460,000 / mes",
+      "beds": 2,
+      "baths": 1,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/945690336_17996533086026180_8288351635971792203_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=103&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=I-1anJgtiU0Q7kNvwFgo5L4&_nc_oc=AdpY77Ci_WGaeq9ymWATqNU6ReC-e3gQaP9Jn0zvhPKnuUWmYp2bdvsPByWEYrouw_I&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=xBVvqsyOrYHrqvQygh_V-w&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQZIoFlEwHXC98_dQm28TtYVU13hMN0hnJgItEaNyWMrLA&oe=6B3B3A72",
+      "details": [
+        "PRECIO POR HOY: 460 MIL COLONES",
+        "🍀2 habitaciones",
+        "🍀2 Balcón",
+        "🍀Sala y comedor",
+        "🍀Precio incluye cuota condominio y un parqueo.",
+        "🍀Piscina"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/Dgi2O0hhe6O/",
+      "translations": {
+        "en": {
+          "title": "2-Bedroom Apartment · with Balcony",
+          "location": "Torres de Heredia (Khaya Ruta 1)",
+          "priceLabel": "₡460,000 / month",
+          "details": [
+            "Today's price: ₡460,000",
+            "2 bedrooms",
+            "2 balconies",
+            "Living room and dining room",
+            "Price includes the condominium fee and one parking space.",
+            "Swimming pool"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-175",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Apartamento 1 Habitación · Amoblado",
+      "location": "Torres de Heredia (Khaya Ruta 1)",
+      "price": 0,
+      "priceLabel": "Consultar precio / mes",
+      "beds": 1,
+      "baths": 1,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/936574956_17996206569026180_3170139167236254476_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-rLC5sHe9mEQ7kNvwG_DZtc&_nc_oc=Adppk3E7R4QaWqGFbGzJIH2kqOJ-gEo6XQipuvgewwoQO3GWRbQnMpkf_Uw-2CEJaNY&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=aZo_wl6a2Rc5IU07Nk2uNA&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQaMKbMU5KYxgl4ieDopkeHJUbGWO_pTqV17V6q4otb36w&oe=6B3B5423",
+      "details": [
+        "🍀1 habitación",
+        "🍀Balcón",
+        "🍀Sala y comedor",
+        "🍀Precio incluye cuota condominio y un parqueo.",
+        "🍀Piscina",
+        "🍀Área de BBQ"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgaeoBDxy6u/",
+      "translations": {
+        "en": {
+          "title": "Apartment 1 Bedroom · Furnished",
+          "location": "Torres de Heredia (Khaya Ruta 1)",
+          "priceLabel": "Price on request / month",
+          "details": [
+            "1 bedroom",
+            "Balcony",
+            "Living room and dining room",
+            "Price includes the condominium fee and one parking space.",
+            "Swimming pool",
+            "BBQ area"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-176",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Casa 1 Habitación",
+      "location": "Torres de Heredia, Heredia",
+      "price": 900,
+      "priceLabel": "$900 USD / mes",
+      "beds": 1,
+      "baths": 1,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/939084434_17996126496026180_4899944299994467050_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=WiiXe0oj9zEQ7kNvwE29PNI&_nc_oc=Ado4fyF6XEkC3QAqFPqX8I7ny3iA12s_Yp1Nb6aUc331VyiZ_ZwxdP0GdgDRCklKGkk&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=vDwq3_nN9DigBTtXEXMYnA&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQZLKN3swv0yc-l6ikHYRuFB-SRQr1G4vAXuAKidVm-iGQ&oe=6B3B3F72",
+      "details": [
+        "🏢 Amenidades de Torres de Heredia",
+        "* 🏊 Piscinas para adultos y niños",
+        "* 💦 Jacuzzi",
+        "* 🏋️ Gimnasio equipado",
+        "* 🏃 Máquinas de ejercicio al aire libre",
+        "* 🍖 Rancho / área BBQ"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgYhh1AxfWW/",
+      "translations": {
+        "en": {
+          "title": "House 1 Bedroom",
+          "location": "Torres de Heredia, Heredia",
+          "priceLabel": "$900 USD / month",
+          "details": [
+            "🏢 Torres de Heredia amenities",
+            "* 🏊 Swimming pools for adults and children",
+            "* 💦 Jacuzzi",
+            "* 🏋️ Equipped gym",
+            "* 🏃 Outdoor exercise machines",
+            "* 🍖 BBQ area"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-177",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Apartamento tipo loft en Torres de Heredia",
+      "location": "Torres de Heredia, Heredia",
+      "price": 1200,
+      "priceLabel": "$1200 USD / mes",
+      "beds": 0,
+      "baths": 1,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/927393638_17995596711026180_4202654929536852879_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=J9fvjxV3XnkQ7kNvwEzdoSX&_nc_oc=AdoI09wzvcnAsLwt2iVa7Lp9j7kKsD-zQuFnQb_dV470aMBf4fOcR0TjE1KUgE8Kj1k&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=Ub4mGrAQLugONRQpIRGhOA&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQZuPmM8usjhY9-Zs5gGxM3-Y2HgfH0qbim4rYh7CBGazA&oe=6B3B4906",
+      "details": [
+        "🍀Cocina",
+        "🍀Sala",
+        "🍀Comedor",
+        "🍀Cuarto de pilas",
+        "🍀Habitación en la planta baja",
+        "🍀Segunda planta puede servir de habitación, oficina, sala de TV"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DgMCbGoRkoM/",
       "translations": {
         "en": {
@@ -8684,7 +8822,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": true,
+      "featured": false,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfFzwT4PluZ/",
       "translations": {
         "en": {
@@ -8730,7 +8868,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": true,
+      "featured": false,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DecS_EmRPZn/",
       "translations": {
         "en": {
@@ -8776,7 +8914,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": true,
+      "featured": false,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfFoDM4Bw6o/",
       "translations": {
         "en": {
@@ -8914,7 +9052,7 @@
       "contactPhone": "7112 1318",
       "inquiryEnabled": true,
       "inquirySource": "catalogo",
-      "featured": false,
+      "featured": true,
       "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfgYOxCxpMg/",
       "translations": {
         "en": {
