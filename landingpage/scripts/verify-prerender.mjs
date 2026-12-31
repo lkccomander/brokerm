@@ -14,6 +14,10 @@ if (sitemap.includes('<!doctype html>') || !sitemap.startsWith('<?xml') || !site
 if (sitemap.includes('<lastmod>')) throw new Error('sitemap.xml must omit lastmod until reliable per-URL modification dates are available');
 const detail = await read('propiedades/prop-158/index.html');
 for (const expected of ['Lote de 311', 'Desamparados de Alajuela', '₡50,000,000', 'canonical']) if (!detail.includes(expected)) throw new Error(`detail page missing ${expected}`);
+const breadcrumbScript = detail.match(/<script type="application\/ld\+json" data-seo-jsonld="true">([\s\S]*?)<\/script>/);
+if (!breadcrumbScript) throw new Error('detail page is missing prerendered BreadcrumbList JSON-LD');
+const breadcrumbData = JSON.parse(breadcrumbScript[1]);
+if (breadcrumbData['@context'] !== 'https://schema.org' || breadcrumbData['@type'] !== 'BreadcrumbList' || breadcrumbData.itemListElement?.[1]?.item !== 'https://www.brokermikecr.com/propiedades/prop-158') throw new Error('detail page BreadcrumbList JSON-LD does not match its canonical URL');
 const unverifiedPriceDetail = await read('propiedades/prop-1/index.html');
 if (unverifiedPriceDetail.includes('500 000 / mes') || !unverifiedPriceDetail.includes('Consultar precio / mes')) throw new Error('unverified currency was displayed as a numeric property price');
 try { await read('propiedades/does-not-exist/index.html'); throw new Error('unknown property was generated'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
