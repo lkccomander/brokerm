@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Property } from '../types';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
 import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
-import ContactForm from './ContactForm';
 
 export interface PropertyCardProps {
   readonly property: Property;
@@ -16,11 +15,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   className = '' 
 }) => {
   const [showReelModal, setShowReelModal] = useState(false);
-  const [showContactForm, setShowContactForm] = useState(false);
   const [failedImageSrc, setFailedImageSrc] = useState('');
-  const contactFormRef = useRef<HTMLDivElement | null>(null);
   const { isEnglish, localizePath } = useSiteLanguage();
   const location = useLocation();
+  const navigate = useNavigate();
   const localizedTitle = isEnglish ? property.translations?.en?.title ?? property.title : property.title;
   const localizedLocation = isEnglish ? property.translations?.en?.location ?? property.location : property.location;
   const localizedDetails = isEnglish ? property.translations?.en?.details ?? property.details : property.details;
@@ -34,11 +32,6 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   };
   const whatsappUrl = buildWhatsAppUrl(whatsappContext, property.contactPhone);
 
-  useEffect(() => {
-    if (showContactForm) {
-      contactFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }, [showContactForm]);
   const imageFailed = failedImageSrc === property.image;
   const reelEmbedUrl = useMemo(() => {
     if (property.embedUrl) {
@@ -82,9 +75,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   const openReelModal = () => {
     setShowReelModal(true);
   };
-  const toggleContactForm = () => {
-    setShowReelModal(false);
-    setShowContactForm((isOpen) => !isOpen);
+  const openInterestPage = () => {
+    const inquiryPath = localizePath('/propiedades/', '/en/properties/');
+    navigate(`${inquiryPath}?propiedad=${encodeURIComponent(property.id)}&origen=landing#contacto`);
   };
   const thumbnailImage = imageFailed ? (
     <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-surface-container via-surface-container-high to-surface-container px-6 text-center text-on-surface">
@@ -201,11 +194,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
                   <button
                     type="button"
                     className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wide text-on-primary shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
-                    aria-expanded={showContactForm}
-                    onClick={toggleContactForm}
+                    onClick={openInterestPage}
                   >
                     <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                    {showContactForm ? (isEnglish ? 'Close inquiry form' : 'Cerrar formulario') : (isEnglish ? 'I am interested' : 'Me interesa')}
+                    {isEnglish ? 'I am interested' : 'Me interesa'}
                   </button>
                 )}
               </div>
@@ -262,21 +254,15 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
               <button
                 type="button"
                 className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wide text-on-primary shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
-                aria-expanded={showContactForm}
-                onClick={toggleContactForm}
+                onClick={openInterestPage}
               >
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                {showContactForm ? (isEnglish ? 'Close inquiry form' : 'Cerrar formulario') : (isEnglish ? 'I am interested' : 'Me interesa')}
+                {isEnglish ? 'I am interested' : 'Me interesa'}
               </button>
             )}
           </div>
         )}
       </div>
-      {showContactForm && (
-        <div ref={contactFormRef} className="border-t border-surface-container scroll-mt-24">
-          <ContactForm initialPropertyId={property.id} sectionId={`contacto-${property.id}`} className="py-16" />
-        </div>
-      )}
     </div>
   );
 };
