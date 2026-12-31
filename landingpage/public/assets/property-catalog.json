@@ -1,6 +1,6 @@
 {
   "source": "social-thumbnailer-drafts",
-  "generatedAt": "2026-12-31T19:45:31Z",
+  "generatedAt": "2026-12-31T21:25:16Z",
   "allProperties": [
     {
       "id": "prop-173",
@@ -5196,8 +5196,8 @@
       "status": "disponible",
       "title": "Propiedad en Alquiler",
       "location": "Centro de Limón, Limón",
-      "price": 0,
-      "priceLabel": "Consultar precio / mes",
+      "price": 3000,
+      "priceLabel": "$3000 USD",
       "beds": 0,
       "baths": 0,
       "image": "https://scontent.cdninstagram.com/v/t51.75761-15/487091813_17924556021026180_2962000243579208816_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=D-uOxqQojzQQ7kNvwHliRwJ&_nc_oc=Adr3qkhZqS_bxGy4_ZNU1-woaBwqTqDq0A4knVnucepu4HjCfwh_aojgWZOM6ORpDnE&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=aN1esc5lacQbyTsBGBZwvg&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQZQnBFxtiLA9AmWeK5Tb-RDpU_zxNolG8xI0CxD-IxuBw&oe=6B3B4D71",
@@ -5220,7 +5220,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "limon"
+      "searchLocationKey": "limon",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-66",
@@ -12552,8 +12554,8 @@
       "status": "disponible",
       "title": "Propiedad en Alquiler",
       "location": "Centro de Limón, Limón",
-      "price": 0,
-      "priceLabel": "Consultar precio / mes",
+      "price": 3000,
+      "priceLabel": "$3000 USD",
       "beds": 0,
       "baths": 0,
       "image": "https://scontent.cdninstagram.com/v/t51.75761-15/487091813_17924556021026180_2962000243579208816_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=D-uOxqQojzQQ7kNvwHliRwJ&_nc_oc=Adr3qkhZqS_bxGy4_ZNU1-woaBwqTqDq0A4knVnucepu4HjCfwh_aojgWZOM6ORpDnE&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=aN1esc5lacQbyTsBGBZwvg&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQZQnBFxtiLA9AmWeK5Tb-RDpU_zxNolG8xI0CxD-IxuBw&oe=6B3B4D71",
@@ -12576,7 +12578,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "limon"
+      "searchLocationKey": "limon",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-66",

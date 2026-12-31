@@ -6,6 +6,7 @@ import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import Seo from '../components/Seo';
 import {
+  PUBLIC_COLLECTIONS,
   getPublicCollection,
   selectRegisteredCollection,
 } from '../utils/catalogCollections.mjs';
@@ -28,10 +29,34 @@ export default function PropertyCollection({ collectionId }: PropertyCollectionP
   const locationLabel = collection?.locationLabel[language] ?? '';
   const breadcrumbLabel = collection?.breadcrumbLabel[language] ?? heading;
   const inventoryLoaded = source !== 'mockData';
+  const jsonLd = collection ? {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: heading,
+    numberOfItems: properties.length,
+    itemListElement: properties.map((property, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: isEnglish ? property.translations?.en?.title ?? property.title : property.title,
+      url: `https://www.brokermikecr.com${isEnglish ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`}`,
+    })),
+  } : undefined;
+  const alternatePaths = collection ? {
+    es: collection.routes.es,
+    en: collection.routes.en,
+  } : undefined;
+  const relatedCollections = PUBLIC_COLLECTIONS.filter((item) => item.id !== collectionId);
 
   return (
     <>
-      <Seo title={title} description={description} canonicalPath={path} language={isEnglish ? 'en' : 'es'} />
+      <Seo
+        title={title}
+        description={description}
+        canonicalPath={path}
+        language={isEnglish ? 'en' : 'es'}
+        alternatePaths={alternatePaths}
+        jsonLd={jsonLd}
+      />
       <TopNavBar />
       <main className="bg-surface px-8 pb-12 pt-32">
         <div className="mx-auto max-w-7xl">
@@ -53,12 +78,15 @@ export default function PropertyCollection({ collectionId }: PropertyCollectionP
               : (isEnglish ? 'Loading the current published inventory…' : 'Cargando el inventario publicado actual…')}
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
-            <a className="rounded-full bg-surface-container px-4 py-2 text-primary hover:underline" href={isEnglish ? '/en/rent/apartments/heredia/' : '/alquiler/apartamentos/heredia/'}>
-              {isEnglish ? 'All apartments' : 'Todos los apartamentos'}
-            </a>
-            <a className="rounded-full bg-surface-container px-4 py-2 text-primary hover:underline" href={isEnglish ? '/en/rent/apartments/heredia/2-bedrooms/' : '/alquiler/apartamentos/heredia/2-habitaciones/'}>
-              {isEnglish ? 'Two bedrooms' : '2 habitaciones'}
-            </a>
+            {relatedCollections.map((relatedCollection) => (
+              <a
+                key={relatedCollection.id}
+                className="rounded-full bg-surface-container px-4 py-2 text-primary hover:underline"
+                href={relatedCollection.routes[language]}
+              >
+                {relatedCollection.heading[language]}
+              </a>
+            ))}
           </div>
         </div>
       </main>

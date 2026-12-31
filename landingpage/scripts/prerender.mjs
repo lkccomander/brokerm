@@ -6,7 +6,7 @@ import {
   selectRegisteredCollection,
   selectPublicProperties,
 } from '../src/utils/catalogCollections.mjs';
-import { getPropertyPriceDisplay } from '../src/utils/catalogPricing.mjs';
+import { getLocalizedProperty, getPropertyJsonLd, getPropertySeoData } from '../src/utils/propertySeo.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -42,12 +42,7 @@ const inquiryPages = [
 const publicPages = [...basePages, ...collectionPages, ...inquiryPages];
 const sitemapPages = [...basePages, ...collectionPages];
 
-const localized = (property, language) => ({
-  title: language === 'en' ? property.translations?.en?.title ?? property.title : property.title,
-  location: language === 'en' ? property.translations?.en?.location ?? property.location : property.location,
-  price: getPropertyPriceDisplay(property, language === 'en'),
-  details: language === 'en' ? property.translations?.en?.details ?? property.details : property.details,
-});
+const localized = (property, language) => getLocalizedProperty(property, language);
 
 const propertyLinks = (language) => publicProperties.map((property) => {
   const item = localized(property, language);
@@ -74,14 +69,7 @@ const propertyBody = (property, language) => {
   const status = property.status === 'rentada' ? (language === 'en' ? 'Rented' : 'Rentada') : property.status === 'vendida' ? (language === 'en' ? 'Sold' : 'Vendida') : (language === 'en' ? 'Available' : 'Disponible');
   const details = (item.details ?? []).map((detail) => `<li>${escapeHtml(detail)}</li>`).join('');
   const collectionLink = collectionPath ? `<p><a href="${collectionPath}">${collectionLabel}</a></p>` : '';
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Broker Mike', item: `${baseUrl}/` },
-      { '@type': 'ListItem', position: 2, name: item.title, item: `${baseUrl}${url}` },
-    ],
-  };
+  const jsonLd = getPropertyJsonLd(property, language, baseUrl);
   const serializedJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   return `<script type="application/ld+json" data-seo-jsonld="true">${serializedJsonLd}</script><main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(item.title)}</nav>${collectionLink}<article><h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.location)}</p><p>${escapeHtml(status)}</p><p>${escapeHtml(item.price ?? (language === 'en' ? 'Price on request' : 'Consultar precio'))}</p><p>${property.beds > 0 ? `${property.beds} ${language === 'en' ? 'bedrooms' : 'habitaciones'}` : ''}${property.beds > 0 && property.baths > 0 ? ' · ' : ''}${property.baths > 0 ? `${property.baths} ${language === 'en' ? 'bathrooms' : 'baños'}` : ''}</p><ul>${details}</ul>${property.contactPhone ? `<p>${escapeHtml(property.contactPhone)}</p>` : ''}<a href="${language === 'en' ? '/en' : '/'}?propiedad=${encodeURIComponent(property.id)}&origen=detalle#contacto">${language === 'en' ? 'Ask about this property' : 'Consultar por esta propiedad'}</a><img src="${escapeHtml(property.image)}" alt="${escapeHtml(item.title)}"></article></main>`;
 };
@@ -116,8 +104,25 @@ const collectionBody = (route, language) => {
     const facts = [beds, baths].filter(Boolean).join(' · ');
     return `<li><article><h2><a href="${propertyPath}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.location)}</p>${facts ? `<p>${escapeHtml(facts)}</p>` : ''}<p>${escapeHtml(item.price ?? (language === 'en' ? 'Price on request' : 'Consultar precio'))}</p></article></li>`;
   }).join('');
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: title,
+    numberOfItems: properties.length,
+    itemListElement: properties.map((property, index) => {
+      const item = localized(property, language);
+      const propertyPath = language === 'en' ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.title,
+        url: `${baseUrl}${propertyPath}`,
+      };
+    }),
+  };
+  const serializedJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   const crossLinkLabel = language === 'en' ? 'View the other published collection' : 'Ver la otra colección publicada';
-  return `<main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(collection.breadcrumbLabel[language])}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(countText)}</p><p><a href="${alternate}">${crossLinkLabel}</a></p><ul>${cards}</ul>${collectionLinks(language)}</main>`;
+  return `<script type="application/ld+json" data-seo-jsonld="true">${serializedJsonLd}</script><main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(collection.breadcrumbLabel[language])}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(countText)}</p><p><a href="${alternate}">${crossLinkLabel}</a></p><ul>${cards}</ul>${collectionLinks(language)}</main>`;
 };
 
 const localizedPairs = [
@@ -126,7 +131,13 @@ const localizedPairs = [
 ];
 
 const render = (route, title, description, language, body) => {
-  const pair = localizedPairs.find((paths) => paths.includes(route));
+  const staticPair = localizedPairs.find((paths) => paths.includes(route));
+  const spanishPropertyMatch = route.match(/^\/propiedades\/([^/]+)\/$/);
+  const englishPropertyMatch = route.match(/^\/en\/properties\/([^/]+)\/$/);
+  const propertyId = spanishPropertyMatch?.[1] ?? englishPropertyMatch?.[1];
+  const pair = staticPair ?? (propertyId
+    ? [`/propiedades/${propertyId}/`, `/en/properties/${propertyId}/`]
+    : null);
   const alternates = pair
     ? `<link rel="alternate" hreflang="es" href="${baseUrl}${pair[0]}"><link rel="alternate" hreflang="en" href="${baseUrl}${pair[1]}"><link rel="alternate" hreflang="x-default" href="${baseUrl}${pair[0]}">`
     : '';
@@ -139,8 +150,7 @@ const render = (route, title, description, language, body) => {
 for (const [route, title, description, language] of publicPages) {
   const output = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route.slice(1), 'index.html');
   await fs.mkdir(path.dirname(output), { recursive: true });
-  const isHerediaCollection = route.includes('/alquiler/apartamentos/heredia/') || route.includes('/en/rent/apartments/heredia/');
-  const body = isHerediaCollection ? collectionBody(route, language) : pageBody(route, language);
+  const body = getPublicCollectionByPath(route) ? collectionBody(route, language) : pageBody(route, language);
   const linkedBody = route === '/' || route === '/en' || route.includes('catalog') || route.includes('site-map') || route.includes('mapa-del-sitio')
     ? body.replace('</main>', `${collectionLinks(language)}</main>`)
     : body;
@@ -150,10 +160,10 @@ for (const [route, title, description, language] of publicPages) {
 for (const property of publicProperties) {
   for (const language of ['es', 'en']) {
     const route = language === 'en' ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
-    const item = localized(property, language);
+    const item = getPropertySeoData(property, language);
     const output = path.join(dist, route.slice(1), 'index.html');
     await fs.mkdir(path.dirname(output), { recursive: true });
-    await fs.writeFile(output, render(route, `${item.title} | Broker Mike`, `${item.title} — ${item.location}. ${item.price ?? (language === 'en' ? 'Price on request' : 'Consultar precio')}.`, language, propertyBody(property, language)));
+    await fs.writeFile(output, render(route, `${item.title} | Broker Mike`, item.description, language, propertyBody(property, language)));
   }
 }
 

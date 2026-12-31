@@ -5,10 +5,11 @@ interface SeoProps {
   readonly description: string;
   readonly canonicalPath: string;
   readonly language?: 'es' | 'en';
+  readonly alternatePaths?: Partial<Record<'es' | 'en', string>>;
   readonly jsonLd?: Record<string, unknown>;
 }
 
-export default function Seo({ title, description, canonicalPath, language = 'es', jsonLd }: SeoProps) {
+export default function Seo({ title, description, canonicalPath, language = 'es', alternatePaths, jsonLd }: SeoProps) {
   useEffect(() => {
     document.title = title;
     document.documentElement.lang = language;
@@ -32,6 +33,28 @@ export default function Seo({ title, description, canonicalPath, language = 'es'
     }
     canonical.setAttribute('href', `https://www.brokermikecr.com${canonicalPath}`);
 
+    document.head.querySelectorAll('link[data-seo-alternate]').forEach((element) => element.remove());
+    if (alternatePaths) {
+      Object.entries(alternatePaths).forEach(([alternateLanguage, alternatePath]) => {
+        if (!alternatePath) return;
+        const alternate = document.createElement('link');
+        alternate.setAttribute('rel', 'alternate');
+        alternate.setAttribute('hreflang', alternateLanguage);
+        alternate.setAttribute('href', `https://www.brokermikecr.com${alternatePath}`);
+        alternate.setAttribute('data-seo-alternate', alternateLanguage);
+        document.head.appendChild(alternate);
+      });
+      const xDefault = alternatePaths.es;
+      if (xDefault) {
+        const alternate = document.createElement('link');
+        alternate.setAttribute('rel', 'alternate');
+        alternate.setAttribute('hreflang', 'x-default');
+        alternate.setAttribute('href', `https://www.brokermikecr.com${xDefault}`);
+        alternate.setAttribute('data-seo-alternate', 'x-default');
+        document.head.appendChild(alternate);
+      }
+    }
+
     let script = document.head.querySelector('script[data-seo-jsonld]');
     if (jsonLd) {
       if (!script) {
@@ -44,7 +67,7 @@ export default function Seo({ title, description, canonicalPath, language = 'es'
     } else if (script) {
       script.remove();
     }
-  }, [canonicalPath, description, jsonLd, language, title]);
+  }, [alternatePaths, canonicalPath, description, jsonLd, language, title]);
 
   return null;
 }

@@ -207,7 +207,14 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
       )}
       <div className="p-8">
         <h3 className="font-headline text-xl font-bold text-on-surface mb-2"><Link className="hover:text-primary" to={localizePath(`/propiedades/${property.id}/`, `/en/properties/${property.id}/`)}>{localizedTitle}</Link></h3>
-        <Link className="text-xs font-bold uppercase tracking-wide text-primary" to={localizePath(`/propiedades/${property.id}/`, `/en/properties/${property.id}/`)}>{isEnglish ? 'View property details' : 'Ver detalles de la propiedad'}</Link>
+        <Link
+          className="mb-5 inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs font-bold uppercase tracking-wide text-primary shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25"
+          to={localizePath(`/propiedades/${property.id}/`, `/en/properties/${property.id}/`)}
+          aria-label={isEnglish ? `See full details for ${localizedTitle}` : `Ver la ficha completa de ${localizedTitle}`}
+        >
+          <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+          {isEnglish ? 'See full details' : 'Ver ficha completa'}
+        </Link>
         <p className="text-tertiary text-sm mb-6 flex items-center gap-1">
           <span className="material-symbols-outlined text-base">location_on</span> {localizedLocation}
         </p>

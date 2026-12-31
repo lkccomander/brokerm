@@ -6,8 +6,8 @@ import Seo from '../components/Seo';
 import ContactForm from '../components/ContactForm';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
-import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
 import { getSearchLocationLabel, isCatalogCategoryFilter } from '../utils/catalogSearch';
+import { getPropertyJsonLd, getPropertySeoData } from '../utils/propertySeo.mjs';
 import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
 
 export default function PropertyDetail() {
@@ -76,12 +76,8 @@ export default function PropertyDetail() {
     );
   }
 
-  const title = isEnglish ? property.translations?.en?.title ?? property.title : property.title;
-  const location = isEnglish ? property.translations?.en?.location ?? property.location : property.location;
-  const details = isEnglish ? property.translations?.en?.details ?? property.details : property.details;
-  const price = getPropertyPriceDisplay(property, isEnglish);
-  const path = isEnglish ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
-  const description = `${title} — ${location}. ${price ?? (isEnglish ? 'Price on request' : 'Precio por consultar')}.`;
+  const language = isEnglish ? 'en' : 'es';
+  const { title, location, details, price, path, description } = getPropertySeoData(property, language);
   const whatsappContext = {
     locale: isEnglish ? 'en' as const : 'es' as const,
     placement: 'property_reel_modal',
@@ -132,15 +128,12 @@ export default function PropertyDetail() {
         title={`${title} | Broker Mike`}
         description={description}
         canonicalPath={path}
-        language={isEnglish ? 'en' : 'es'}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Broker Mike', item: 'https://www.brokermikecr.com/' },
-            { '@type': 'ListItem', position: 2, name: title, item: `https://www.brokermikecr.com${path}` },
-          ],
+        language={language}
+        alternatePaths={{
+          es: `/propiedades/${property.id}/`,
+          en: `/en/properties/${property.id}/`,
         }}
+        jsonLd={getPropertyJsonLd(property, language)}
       />
       <TopNavBar />
       <main className="bg-surface px-8 pb-20 pt-32">
