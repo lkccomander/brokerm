@@ -72,7 +72,7 @@ export default function PropertyDetail() {
 
   if (!property) {
     return (
-      <><Seo title={isEnglish ? 'Property not found | Broker Mike' : 'Propiedad no encontrada | Broker Mike'} description={isEnglish ? 'This property is not available.' : 'Esta propiedad no está disponible.'} canonicalPath={isEnglish ? `/en/properties/${propertyId ?? ''}` : `/propiedades/${propertyId ?? ''}`} language={isEnglish ? 'en' : 'es'} /><TopNavBar /><main className="min-h-[70vh] px-8 pt-36 text-center"><h1 className="text-4xl font-bold text-on-surface">{isEnglish ? 'Property not found' : 'Propiedad no encontrada'}</h1><p className="mt-4 text-tertiary">{isEnglish ? 'The listing may have been removed or is unavailable.' : 'La publicación pudo haber sido retirada o no está disponible.'}</p><Link className="mt-8 inline-flex rounded-xl bg-primary px-5 py-3 font-semibold text-on-primary" to={localizePath('/catalogo', '/en/catalog')}>{isEnglish ? 'Back to catalog' : 'Volver al catálogo'}</Link></main><Footer /></>
+      <><Seo title={isEnglish ? 'Property not found | Broker Mike' : 'Propiedad no encontrada | Broker Mike'} description={isEnglish ? 'This property is not available.' : 'Esta propiedad no está disponible.'} canonicalPath={isEnglish ? `/en/properties/${propertyId ?? ''}/` : `/propiedades/${propertyId ?? ''}/`} language={isEnglish ? 'en' : 'es'} /><TopNavBar /><main className="min-h-[70vh] px-8 pt-36 text-center"><h1 className="text-4xl font-bold text-on-surface">{isEnglish ? 'Property not found' : 'Propiedad no encontrada'}</h1><p className="mt-4 text-tertiary">{isEnglish ? 'The listing may have been removed or is unavailable.' : 'La publicación pudo haber sido retirada o no está disponible.'}</p><Link className="mt-8 inline-flex rounded-xl bg-primary px-5 py-3 font-semibold text-on-primary" to={localizePath('/catalogo', '/en/catalog')}>{isEnglish ? 'Back to catalog' : 'Volver al catálogo'}</Link></main><Footer /></>
     );
   }
 
@@ -80,7 +80,7 @@ export default function PropertyDetail() {
   const location = isEnglish ? property.translations?.en?.location ?? property.location : property.location;
   const details = isEnglish ? property.translations?.en?.details ?? property.details : property.details;
   const price = getPropertyPriceDisplay(property, isEnglish);
-  const path = isEnglish ? `/en/properties/${property.id}` : `/propiedades/${property.id}`;
+  const path = isEnglish ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
   const description = `${title} — ${location}. ${price ?? (isEnglish ? 'Price on request' : 'Precio por consultar')}.`;
   const whatsappContext = {
     locale: isEnglish ? 'en' as const : 'es' as const,

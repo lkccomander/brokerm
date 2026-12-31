@@ -17,7 +17,7 @@ for (const expected of ['Lote de 311', 'Desamparados de Alajuela', '₡50,000,00
 const breadcrumbScript = detail.match(/<script type="application\/ld\+json" data-seo-jsonld="true">([\s\S]*?)<\/script>/);
 if (!breadcrumbScript) throw new Error('detail page is missing prerendered BreadcrumbList JSON-LD');
 const breadcrumbData = JSON.parse(breadcrumbScript[1]);
-if (breadcrumbData['@context'] !== 'https://schema.org' || breadcrumbData['@type'] !== 'BreadcrumbList' || breadcrumbData.itemListElement?.[1]?.item !== 'https://www.brokermikecr.com/propiedades/prop-158') throw new Error('detail page BreadcrumbList JSON-LD does not match its canonical URL');
+if (breadcrumbData['@context'] !== 'https://schema.org' || breadcrumbData['@type'] !== 'BreadcrumbList' || breadcrumbData.itemListElement?.[1]?.item !== 'https://www.brokermikecr.com/propiedades/prop-158/') throw new Error('detail page BreadcrumbList JSON-LD does not match its canonical URL');
 if (!detail.includes('href="/catalogo?tipo=venta&ubicacion=alajuela"')) throw new Error('property detail page is missing its global category/location collection link');
 const herediaDetail = await read('propiedades/prop-173/index.html');
 if (!herediaDetail.includes('href="/catalogo?tipo=alquiler&ubicacion=heredia"')) throw new Error('Heredia detail page is missing its global collection link');

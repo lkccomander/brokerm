@@ -46,13 +46,13 @@ const localized = (property, language) => ({
 
 const propertyLinks = (language) => publicProperties.map((property) => {
   const item = localized(property, language);
-  const url = language === 'en' ? `/en/properties/${property.id}` : `/propiedades/${property.id}`;
+  const url = language === 'en' ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
   return `<li><a href="${url}">${escapeHtml(item.title)} — ${escapeHtml(item.location)}</a></li>`;
 }).join('');
 
 const propertyBody = (property, language) => {
   const item = localized(property, language);
-  const url = language === 'en' ? `/en/properties/${property.id}` : `/propiedades/${property.id}`;
+  const url = language === 'en' ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
   const collectionParams = new URLSearchParams();
   if (['alquiler', 'venta', 'bodegas'].includes(property.category)) {
     collectionParams.set('tipo', property.category);
@@ -140,7 +140,7 @@ for (const [route, title, description, language] of publicPages) {
 
 for (const property of publicProperties) {
   for (const language of ['es', 'en']) {
-    const route = language === 'en' ? `/en/properties/${property.id}` : `/propiedades/${property.id}`;
+    const route = language === 'en' ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
     const item = localized(property, language);
     const output = path.join(dist, route.slice(1), 'index.html');
     await fs.mkdir(path.dirname(output), { recursive: true });

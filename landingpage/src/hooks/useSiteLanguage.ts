@@ -33,7 +33,7 @@ export function useSiteLanguage() {
                     : normalizedPath === '/en/rent/apartments/heredia/2-bedrooms'
                       ? '/alquiler/apartamentos/heredia/2-habitaciones/'
                       : normalizedPath.startsWith('/en/properties/')
-                        ? normalizedPath.replace(/^\/en\/properties\//, '/propiedades/')
+                        ? `${normalizedPath.replace(/^\/en\/properties\//, '/propiedades/')}/`
                         : normalizedPath.replace(/^\/en/, '') || '/';
 
       return `${spanishPath}${location.search}${location.hash}`;
@@ -59,7 +59,7 @@ export function useSiteLanguage() {
                   : normalizedPath === '/alquiler/apartamentos/heredia/2-habitaciones'
                     ? '/en/rent/apartments/heredia/2-bedrooms/'
                     : normalizedPath.startsWith('/propiedades/')
-                      ? normalizedPath.replace(/^\/propiedades\//, '/en/properties/')
+                      ? `${normalizedPath.replace(/^\/propiedades\//, '/en/properties/')}/`
                       : `/en${normalizedPath}`;
 
     return `${englishPath}${location.search}${location.hash}`;
