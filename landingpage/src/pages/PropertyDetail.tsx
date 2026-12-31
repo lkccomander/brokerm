@@ -192,7 +192,19 @@ export default function PropertyDetail() {
               <ul className="mt-8 space-y-3 text-on-surface">
                 {details?.map((detail) => <li key={detail}>• {detail}</li>)}
               </ul>
-              {property.contactPhone && <p className="mt-8 font-semibold text-secondary">{property.contactPhone}</p>}
+              {property.contactPhone && (
+                <a
+                  className="mt-8 inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 font-semibold text-emerald-700 transition-all hover:-translate-y-0.5 hover:border-emerald-500 hover:bg-emerald-500 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={isEnglish ? `Contact ${title} on WhatsApp at ${property.contactPhone}` : `Contactar por WhatsApp sobre ${title} al ${property.contactPhone}`}
+                  onClick={() => trackWhatsAppClick(whatsappContext)}
+                >
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">chat</span>
+                  <span>WhatsApp · {property.contactPhone}</span>
+                </a>
+              )}
               <button
                 type="button"
                 className="mt-6 inline-flex rounded-xl bg-primary px-5 py-3 font-bold text-on-primary"
