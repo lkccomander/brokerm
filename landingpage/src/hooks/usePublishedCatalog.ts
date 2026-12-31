@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CatalogBundle } from '../data/catalogData';
 import { fallbackCatalogBundle } from '../data/catalogData';
+import { selectPublicProperties } from '../utils/catalogCollections.mjs';
 
 const PUBLISHED_CATALOG_URL = '/assets/property-catalog.json';
 
@@ -27,9 +28,9 @@ export function usePublishedCatalog() {
 
         if (!cancelled) {
           setCatalogBundle({
-            allProperties: payload.allProperties,
-            featuredProperties: payload.featuredProperties,
-            catalogProperties: payload.catalogProperties,
+            allProperties: selectPublicProperties(payload.allProperties),
+            featuredProperties: selectPublicProperties(payload.featuredProperties),
+            catalogProperties: selectPublicProperties(payload.catalogProperties),
             generatedAt: payload.generatedAt,
             source: payload.source ?? 'published-json',
           });
