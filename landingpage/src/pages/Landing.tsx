@@ -6,12 +6,14 @@ import AboutMike from '../components/AboutMike';
 import Testimonials from '../components/Testimonials';
 import ContactForm from '../components/ContactForm';
 import Footer from '../components/Footer';
+import HerediaCollectionLinks from '../components/HerediaCollectionLinks';
 
 export default function Landing() {
   return (
     <>
       <TopNavBar />
       <Hero />
+      <HerediaCollectionLinks />
       <Opportunities />
       <MarketIntelligence />
       <AboutMike />

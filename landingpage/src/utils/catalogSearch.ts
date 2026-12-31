@@ -1,4 +1,5 @@
 import type { Property } from '../types';
+import { getExplicitPriceCurrency } from './catalogPricing.mjs';
 
 export type PropertyCategoryFilter = 'todas' | 'alquiler' | 'venta' | 'bodegas';
 
@@ -59,20 +60,13 @@ function titleCaseWords(value: string) {
 }
 
 function inferBudgetCurrency(property: Property) {
-  const label = property.priceLabel?.trim() ?? '';
-  if (label.includes('₡')) {
-    return 'CRC' as const;
-  }
-  if (label.includes('$')) {
-    return 'USD' as const;
-  }
-  return property.price >= 1000000 ? ('CRC' as const) : ('USD' as const);
+  return getExplicitPriceCurrency(property);
 }
 
 function hasReasonableBudgetPrice(property: Property) {
   const currency = inferBudgetCurrency(property);
   const price = Number(property.price);
-  if (!Number.isFinite(price) || price <= 0) {
+  if (!currency || !Number.isFinite(price) || price <= 0) {
     return false;
   }
 
@@ -279,8 +273,13 @@ export function matchesBudget(property: Property, budgetValue: string) {
     return true;
   }
 
-  const propertyCurrency = inferBudgetCurrency(property).toLowerCase();
-  if (propertyCurrency !== currencyKey.toLowerCase()) {
+  const propertyCurrency = inferBudgetCurrency(property);
+  if (!propertyCurrency) {
+    return false;
+  }
+
+  const normalizedCurrency = propertyCurrency.toLowerCase();
+  if (normalizedCurrency !== currencyKey.toLowerCase()) {
     return false;
   }
 

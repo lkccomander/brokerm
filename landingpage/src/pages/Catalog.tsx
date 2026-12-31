@@ -4,6 +4,7 @@ import TopNavBar from '../components/TopNavBar';
 import CatalogHeader from '../components/CatalogHeader';
 import CatalogGrid from '../components/CatalogGrid';
 import Footer from '../components/Footer';
+import HerediaCollectionLinks from '../components/HerediaCollectionLinks';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import {
@@ -100,6 +101,7 @@ export default function Catalog() {
         onLocationChange={(nextLocation) => updateQueryParam('ubicacion', nextLocation)}
       />
       <CatalogGrid properties={filteredProperties} hasActiveSearchFilters={hasSearchFilters} />
+      <HerediaCollectionLinks />
       <Footer />
     </>
   );

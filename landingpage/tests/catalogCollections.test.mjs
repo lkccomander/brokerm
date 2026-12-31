@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  selectHerediaApartmentRentals,
+  selectHerediaTwoBedroomRentals,
+  selectPublicProperties,
+} from '../src/utils/catalogCollections.mjs';
+
+const listing = (overrides = {}) => ({
+  id: 'prop-1',
+  title: 'Apartamento en Heredia',
+  location: 'San Pablo de Heredia, Heredia',
+  category: 'alquiler',
+  status: 'disponible',
+  beds: 2,
+  ...overrides,
+});
+
+test('public selection requires a known category and confirmed available status, and deduplicates IDs', () => {
+  const selected = selectPublicProperties([
+    listing(),
+    listing({ title: 'duplicate ID' }),
+    listing({ id: 'prop-2', status: 'rentada' }),
+    listing({ id: 'prop-3', status: undefined }),
+    listing({ id: 'prop-4', category: undefined }),
+  ]);
+
+  assert.deepEqual(selected.map((property) => property.id), ['prop-1']);
+});
+
+test('Heredia collection requires an explicit province marker in location and an apartment title', () => {
+  const selected = selectHerediaApartmentRentals([
+    listing(),
+    listing({ id: 'prop-2', location: 'Heredia, BeCariari (Real Cariari)' }),
+    listing({ id: 'prop-3', location: 'Torres de Heredia (Khaya Ruta 1)', searchLocationKey: 'heredia' }),
+    listing({ id: 'prop-4', location: 'Núcleo Sábana, San José', searchLocationKey: 'heredia' }),
+    listing({ id: 'prop-5', title: 'Casa en Heredia' }),
+    listing({ id: 'prop-6', category: 'venta' }),
+  ]);
+
+  assert.deepEqual(selected.map((property) => property.id), ['prop-1', 'prop-2']);
+});
+
+test('two-bedroom collection uses beds exactly equal to 2', () => {
+  const selected = selectHerediaTwoBedroomRentals([
+    listing({ id: 'prop-1', beds: 2 }),
+    listing({ id: 'prop-2', beds: 1 }),
+    listing({ id: 'prop-3', beds: 0 }),
+  ]);
+
+  assert.deepEqual(selected.map((property) => property.id), ['prop-1']);
+});

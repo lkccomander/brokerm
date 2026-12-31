@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Property } from '../types';
 import { Link } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
+import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
 
 export interface PropertyCardProps {
   readonly property: Property;
@@ -18,7 +19,6 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   const localizedTitle = isEnglish ? property.translations?.en?.title ?? property.title : property.title;
   const localizedLocation = isEnglish ? property.translations?.en?.location ?? property.location : property.location;
   const localizedDetails = isEnglish ? property.translations?.en?.details ?? property.details : property.details;
-  const localizedPriceLabel = isEnglish ? property.translations?.en?.priceLabel ?? property.priceLabel : property.priceLabel;
 
   useEffect(() => {
     setImageFailed(false);
@@ -192,7 +192,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         )}
         <div className="flex justify-between items-center py-4 border-t border-surface-container">
           <div className="text-2xl font-extrabold text-primary">
-            {localizedPriceLabel ?? `$${property.price.toLocaleString()}`}
+            {getPropertyPriceDisplay(property, isEnglish)}
           </div>
           {(property.beds > 0 || property.baths > 0) && (
             <div className="flex gap-4 text-tertiary">

@@ -1,5 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {
+  selectHerediaApartmentRentals,
+  selectHerediaTwoBedroomRentals,
+  selectPublicProperties,
+} from '../src/utils/catalogCollections.mjs';
 const dist = path.join(process.cwd(), 'dist');
 const read = (file) => fs.readFile(path.join(dist, file), 'utf8');
 const robots = await read('robots.txt');
@@ -8,5 +13,46 @@ if (robots.includes('<!doctype html>') || !robots.includes('OAI-SearchBot') || !
 if (sitemap.includes('<!doctype html>') || !sitemap.startsWith('<?xml') || !sitemap.includes('/propiedades/')) throw new Error('sitemap.xml is invalid or missing property URLs');
 const detail = await read('propiedades/prop-158/index.html');
 for (const expected of ['Lote de 311', 'Desamparados de Alajuela', '₡50,000,000', 'canonical']) if (!detail.includes(expected)) throw new Error(`detail page missing ${expected}`);
+const unverifiedPriceDetail = await read('propiedades/prop-1/index.html');
+if (unverifiedPriceDetail.includes('500 000 / mes') || !unverifiedPriceDetail.includes('Consultar precio / mes')) throw new Error('unverified currency was displayed as a numeric property price');
 try { await read('propiedades/does-not-exist/index.html'); throw new Error('unknown property was generated'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+
+const catalog = JSON.parse(await fs.readFile(path.join(process.cwd(), 'public/assets/property-catalog.json'), 'utf8'));
+const publicProperties = selectPublicProperties(catalog.catalogProperties);
+const expectedCollections = [
+  {
+    file: 'alquiler/apartamentos/heredia/index.html',
+    expected: selectHerediaApartmentRentals(publicProperties),
+    canonical: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/',
+    alternate: 'https://www.brokermikecr.com/en/rent/apartments/heredia/',
+  },
+  {
+    file: 'alquiler/apartamentos/heredia/2-habitaciones/index.html',
+    expected: selectHerediaTwoBedroomRentals(publicProperties),
+    canonical: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/2-habitaciones/',
+    alternate: 'https://www.brokermikecr.com/en/rent/apartments/heredia/2-bedrooms/',
+  },
+  {
+    file: 'en/rent/apartments/heredia/index.html',
+    expected: selectHerediaApartmentRentals(publicProperties),
+    canonical: 'https://www.brokermikecr.com/en/rent/apartments/heredia/',
+    alternate: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/',
+  },
+  {
+    file: 'en/rent/apartments/heredia/2-bedrooms/index.html',
+    expected: selectHerediaTwoBedroomRentals(publicProperties),
+    canonical: 'https://www.brokermikecr.com/en/rent/apartments/heredia/2-bedrooms/',
+    alternate: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/2-habitaciones/',
+  },
+];
+
+for (const collection of expectedCollections) {
+  const html = await read(collection.file);
+  const generatedIds = [...html.matchAll(/href="\/(?:en\/properties|propiedades)\/([^/]+)\//g)].map((match) => match[1]);
+  const expectedIds = collection.expected.map((property) => property.id);
+  if (!html.includes(collection.canonical)) throw new Error(`${collection.file} is missing its canonical URL`);
+  if (!html.includes(collection.alternate)) throw new Error(`${collection.file} is missing its alternate language URL`);
+  if (JSON.stringify(generatedIds) !== JSON.stringify(expectedIds)) throw new Error(`${collection.file} contains an incorrect listing set`);
+}
+
 console.log('Prerender verification passed.');
