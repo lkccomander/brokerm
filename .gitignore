@@ -43,3 +43,7 @@ landingpage/.gitignore
 /stitch.txt
 
 /newcatalog/
+
+# Local catalog database helper
+/docker-compose.catalog.yml
+/launch-instagram-thumbnailer.ps1

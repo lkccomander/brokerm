@@ -1,6 +1,6 @@
 {
   "source": "social-thumbnailer-drafts",
-  "generatedAt": "2026-12-30T20:48:10Z",
+  "generatedAt": "2026-12-31T04:06:32Z",
   "allProperties": [
     {
       "id": "prop-173",
@@ -46,7 +46,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "heredia",
+      "verified": true,
+      "verifiedAt": "2026-12-31T03:53:37Z"
     },
     {
       "id": "prop-174",
@@ -3526,7 +3528,7 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose"
     },
     {
       "id": "prop-21",
@@ -3832,7 +3834,7 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose"
     },
     {
       "id": "prop-28",
@@ -6398,7 +6400,7 @@
       "priceLabel": "Consultar precio / mes",
       "beds": 0,
       "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.71878-15/503020242_1352741709130661_9149867942371891812_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=L2-5zP-9tCgQ7kNvwFlP3Lm&_nc_oc=AdrHW0ThMgUqwFVQQEuk7eoeljPeIdF-SUsN-6-X44gMGNvOBlhWJFSF6m_9Jw3hHhs&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=fLCzkaa50bVtJFCvTKhnrg&_nc_ss=7ba8c&oh=00_AQFrmbKVKVPpASHjUVR-lJMlfFfZGZYtgU1UrMSa0EMjVQ&oe=6A8EDC54",
+      "image": "https://scontent.cdninstagram.com/v/t51.71878-15/503020242_1352741709130661_9149867942371891812_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=KOZLJ9NQStkQ7kNvwEy5Edd&_nc_oc=Adoqd7OAxXYE-_vBVUNoVeegM44-4UBXnfNzmI7ibPSyIiQpcAnycQ7nlXIAj1f2U1I&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=bPjbkRVhCIWAaV7ucOSwow&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQZgJ4JK9L9Vuv1N38o8U30uTiApDY6_UDT253hMV78c1g&oe=6B3B5894",
       "details": [],
       "badge": {
         "text": "SE ALQUILA",
@@ -6853,222 +6855,6 @@
   ],
   "featuredProperties": [
     {
-      "id": "prop-168",
-      "category": "venta",
-      "status": "disponible",
-      "title": "Apartamento 2 Baños · con Balcón",
-      "location": "Torres de Heredia (Khaya Ruta 1)",
-      "price": 175000,
-      "priceLabel": "Oferta: $175,000 USD",
-      "beds": 0,
-      "baths": 2,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/883626820_17992662552026180_2176303684398343342_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=v-Xk249SjYUQ7kNvwFm7x4h&_nc_oc=AdrZmW5XMcaaHi0Dia8JBDPZ4lYJSghUm7Spd6zFwDuzDdvg3iWXl7sq_TneJdGvF6w&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=m8EnB5lerELZORXRoqAjyQ&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQasjcuSgWmspofqUe1BCz3feqHekPCHecgauIc80Aef5g&oe=6B3B450D",
-      "details": [
-        "El precio es final (no rebajos)",
-        "🍀Los 2 parqueos están bajo techo",
-        "🍀2 baños completos",
-        "🍀2 balcones",
-        "🍀El apartamento se da como esta en las fotos full amueblado con AC en la habitación",
-        "🍀Tiene amplío cuarto de pilas"
-      ],
-      "badge": {
-        "text": "SE VENDE",
-        "variant": "secondary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfP1iyVR59s/",
-      "translations": {
-        "en": {
-          "title": "Apartment 2 Bathrooms, with balcony",
-          "location": "Torres de Heredia (Khaya Ruta 1)",
-          "priceLabel": "Offer: $175,000 USD",
-          "details": [
-            "The price is firm (non-negotiable).",
-            "Both parking spaces are covered",
-            "2 full bathrooms",
-            "2 balconies",
-            "The apartment is offered fully furnished as shown in the photos, with air conditioning in the bedroom",
-            "Includes a spacious laundry room"
-          ],
-          "badgeText": "FOR SALE"
-        }
-      },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-169",
-      "category": "alquiler",
-      "status": "disponible",
-      "title": "Apartamento 2 Habitaciones",
-      "location": "Torres de Heredia (Khaya Ruta 1)",
-      "price": 500000,
-      "priceLabel": "₡500,000 / mes",
-      "beds": 2,
-      "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/854874270_17993172549026180_3141292285268864188_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=AN_LIdfFUroQ7kNvwGBWD87&_nc_oc=Adp-jxBw-Ifiz-6UtxetWESTRdJdaYAMF0-aiKcKNEqIcJ-RAL8U-qqrEnMniaCfmHE&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=MqS-9HW_iB46RqOjSfeIvQ&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQZkZdfTKLdJ1IfFFNzL4rm81EnlyDOCrFOpjeoegFkxHg&oe=6B3B424E",
-      "details": [
-        "🍀2 habitaciones",
-        "🍀Piso top de la torre (piso 14)",
-        "🍀Vista incrible",
-        "🍀NUEVO",
-        "🍀Cuarto de pilas",
-        "🍀Parqueo"
-      ],
-      "badge": {
-        "text": "SE ALQUILA",
-        "variant": "primary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfadBEYhqq1/",
-      "translations": {
-        "en": {
-          "title": "Apartment 2 Bedrooms",
-          "location": "Torres de Heredia (Khaya Ruta 1)",
-          "priceLabel": "₡500,000 / month",
-          "details": [
-            "2 bedrooms",
-            "Top floor of the tower (14th floor)",
-            "Incredible view",
-            "Brand new",
-            "Laundry room",
-            "Parking"
-          ],
-          "badgeText": "FOR RENT"
-        }
-      },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-170",
-      "category": "alquiler",
-      "status": "disponible",
-      "title": "Apartamento 2 Habitaciones · 2 Baños · Esquinero",
-      "location": "Torres de Heredia (Khaya Ruta 1)",
-      "price": 1300,
-      "priceLabel": "$1300 USD / mes",
-      "beds": 2,
-      "baths": 2,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/891043217_17993546085026180_8253667600247879840_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=c4hQ2YT96D4Q7kNvwHKNPjS&_nc_oc=AdpSY00Dbz_D7vFnWVBLC3OC2NKYu1np-D5E65NxJ0UNgEu04nU0JIeUNANzmol9d2s&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=aRgsaoQJ4KM7-ZWcSqrC6Q&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQYe4YpDvBzANNpMpX50bheKuHv2EWZoHojNuQpCJO-fJQ&oe=6B3B542C",
-      "details": [
-        "🍀2 habitaciones",
-        "🍀2 baños completos",
-        "🍀2 parqueos",
-        "🍀Cortinas Blackout",
-        "🍀Puertas de vidrio en los baños",
-        "🍀Espejos en los baños con luz"
-      ],
-      "badge": {
-        "text": "SE ALQUILA",
-        "variant": "primary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/Dfh__ReNxdq/",
-      "translations": {
-        "en": {
-          "title": "2-bedroom apartment, 2 bathrooms · Corner Unit",
-          "location": "Torres de Heredia (Khaya Ruta 1)",
-          "priceLabel": "$1300 USD / month",
-          "details": [
-            "2 bedrooms",
-            "2 full bathrooms",
-            "2 parking spaces",
-            "Blackout curtains",
-            "Glass shower doors in the bathrooms",
-            "Illuminated bathroom mirrors"
-          ],
-          "badgeText": "FOR RENT"
-        }
-      },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-171",
-      "category": "alquiler",
-      "status": "disponible",
-      "title": "Propiedad en Alquiler",
-      "location": "El Roble de Heredia, Heredia",
-      "price": 0,
-      "priceLabel": "Consultar precio / mes",
-      "beds": 0,
-      "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/864960610_17991100995026180_8039287905841803538_n.jpg?stp=c243.0.729.729a_dst-jpg_e35_s640x640_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=sWAwwnmitioQ7kNvwGUF2tD&_nc_oc=Ado99k2dmZKTUrCmJBuMXX2Tkubez2WutRiWfirRu-nZhIF7rLHprs3N_vqNrqA00NY&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=WFdH4eI5LFEwenIBXLddrw&_nc_ss=7f789&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQbmllDUsKGSIDx1jmNBdKRPvIPowz_Gi3pX2M7OM26nLQ&oe=6B3B42F0",
-      "details": [],
-      "badge": {
-        "text": "SE ALQUILA",
-        "variant": "primary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/p/De2HjdrRJ7W/",
-      "translations": {
-        "en": {
-          "title": "Property for Rent",
-          "location": "El Roble de Heredia, Heredia",
-          "priceLabel": "Price on request / month",
-          "details": [],
-          "badgeText": "FOR RENT"
-        }
-      },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-172",
-      "category": "venta",
-      "status": "disponible",
-      "title": "Propiedad en Venta",
-      "location": "Torres de Heredia, Heredia",
-      "price": 110000,
-      "priceLabel": "$110,000 USD",
-      "beds": 0,
-      "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/841229737_17988981387026180_7020655472615857563_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=W_y2-Mt8U04Q7kNvwGXBWzD&_nc_oc=AdqQN-czQLtNxDUpJhJwTw6SChscPlw1EQmb5SPXnNDwp_oc7hD7okuxrE3k6KyHzP0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=UIhYRSvEIhBjUN27IIWQrw&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQbV2HtcQ13eAU4UwsuwUjXlqn8FAE2-Cb357yY2oFprxg&oe=6B3B546F",
-      "details": [
-        "El apartamento se encuentra en piso 12 con vista a los atardeceres.",
-        "* 🏊 Piscinas para adultos y niños",
-        "* 💦 Jacuzzi",
-        "* 🏋️ Gimnasio equipado",
-        "* 🏃 Máquinas de ejercicio al aire libre",
-        "* 🍖 Rancho / área BBQ"
-      ],
-      "badge": {
-        "text": "SE VENDE",
-        "variant": "secondary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": true,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DeNKvioPMWt/",
-      "translations": {
-        "en": {
-          "title": "Property for Sale",
-          "location": "Torres de Heredia, Heredia",
-          "priceLabel": "$110,000 USD",
-          "details": [
-            "The apartment is on the 12th floor and offers sunset views.",
-            "* 🏊 Swimming pools for adults and children",
-            "* 💦 Jacuzzi",
-            "* 🏋️ Fully equipped gym",
-            "* 🏃 Outdoor exercise equipment",
-            "* 🍖 Covered outdoor BBQ area"
-          ],
-          "badgeText": "FOR SALE"
-        }
-      },
-      "searchLocationKey": "heredia"
-    },
-    {
       "id": "prop-173",
       "category": "alquiler",
       "status": "disponible",
@@ -7112,7 +6898,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "heredia",
+      "verified": true,
+      "verifiedAt": "2026-12-31T03:53:37Z"
     },
     {
       "id": "prop-174",
@@ -7299,6 +7087,98 @@
       "searchLocationKey": "heredia"
     },
     {
+      "id": "prop-168",
+      "category": "venta",
+      "status": "disponible",
+      "title": "Apartamento 2 Baños · con Balcón",
+      "location": "Torres de Heredia (Khaya Ruta 1)",
+      "price": 175000,
+      "priceLabel": "Oferta: $175,000 USD",
+      "beds": 0,
+      "baths": 2,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/883626820_17992662552026180_2176303684398343342_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=v-Xk249SjYUQ7kNvwFm7x4h&_nc_oc=AdrZmW5XMcaaHi0Dia8JBDPZ4lYJSghUm7Spd6zFwDuzDdvg3iWXl7sq_TneJdGvF6w&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=m8EnB5lerELZORXRoqAjyQ&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQasjcuSgWmspofqUe1BCz3feqHekPCHecgauIc80Aef5g&oe=6B3B450D",
+      "details": [
+        "El precio es final (no rebajos)",
+        "🍀Los 2 parqueos están bajo techo",
+        "🍀2 baños completos",
+        "🍀2 balcones",
+        "🍀El apartamento se da como esta en las fotos full amueblado con AC en la habitación",
+        "🍀Tiene amplío cuarto de pilas"
+      ],
+      "badge": {
+        "text": "SE VENDE",
+        "variant": "secondary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfP1iyVR59s/",
+      "translations": {
+        "en": {
+          "title": "Apartment 2 Bathrooms, with balcony",
+          "location": "Torres de Heredia (Khaya Ruta 1)",
+          "priceLabel": "Offer: $175,000 USD",
+          "details": [
+            "The price is firm (non-negotiable).",
+            "Both parking spaces are covered",
+            "2 full bathrooms",
+            "2 balconies",
+            "The apartment is offered fully furnished as shown in the photos, with air conditioning in the bedroom",
+            "Includes a spacious laundry room"
+          ],
+          "badgeText": "FOR SALE"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-169",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Apartamento 2 Habitaciones",
+      "location": "Torres de Heredia (Khaya Ruta 1)",
+      "price": 500000,
+      "priceLabel": "₡500,000 / mes",
+      "beds": 2,
+      "baths": 0,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/854874270_17993172549026180_3141292285268864188_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=AN_LIdfFUroQ7kNvwGBWD87&_nc_oc=Adp-jxBw-Ifiz-6UtxetWESTRdJdaYAMF0-aiKcKNEqIcJ-RAL8U-qqrEnMniaCfmHE&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=MqS-9HW_iB46RqOjSfeIvQ&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQZkZdfTKLdJ1IfFFNzL4rm81EnlyDOCrFOpjeoegFkxHg&oe=6B3B424E",
+      "details": [
+        "🍀2 habitaciones",
+        "🍀Piso top de la torre (piso 14)",
+        "🍀Vista incrible",
+        "🍀NUEVO",
+        "🍀Cuarto de pilas",
+        "🍀Parqueo"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DfadBEYhqq1/",
+      "translations": {
+        "en": {
+          "title": "Apartment 2 Bedrooms",
+          "location": "Torres de Heredia (Khaya Ruta 1)",
+          "priceLabel": "₡500,000 / month",
+          "details": [
+            "2 bedrooms",
+            "Top floor of the tower (14th floor)",
+            "Incredible view",
+            "Brand new",
+            "Laundry room",
+            "Parking"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
       "id": "prop-178",
       "category": "alquiler",
       "status": "disponible",
@@ -7338,6 +7218,52 @@
             "BBQ area",
             "Green areas",
             "Dog park"
+          ],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-170",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Apartamento 2 Habitaciones · 2 Baños · Esquinero",
+      "location": "Torres de Heredia (Khaya Ruta 1)",
+      "price": 1300,
+      "priceLabel": "$1300 USD / mes",
+      "beds": 2,
+      "baths": 2,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/891043217_17993546085026180_8253667600247879840_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=c4hQ2YT96D4Q7kNvwHKNPjS&_nc_oc=AdpSY00Dbz_D7vFnWVBLC3OC2NKYu1np-D5E65NxJ0UNgEu04nU0JIeUNANzmol9d2s&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=aRgsaoQJ4KM7-ZWcSqrC6Q&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQYe4YpDvBzANNpMpX50bheKuHv2EWZoHojNuQpCJO-fJQ&oe=6B3B542C",
+      "details": [
+        "🍀2 habitaciones",
+        "🍀2 baños completos",
+        "🍀2 parqueos",
+        "🍀Cortinas Blackout",
+        "🍀Puertas de vidrio en los baños",
+        "🍀Espejos en los baños con luz"
+      ],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/Dfh__ReNxdq/",
+      "translations": {
+        "en": {
+          "title": "2-bedroom apartment, 2 bathrooms · Corner Unit",
+          "location": "Torres de Heredia (Khaya Ruta 1)",
+          "priceLabel": "$1300 USD / month",
+          "details": [
+            "2 bedrooms",
+            "2 full bathrooms",
+            "2 parking spaces",
+            "Blackout curtains",
+            "Glass shower doors in the bathrooms",
+            "Illuminated bathroom mirrors"
           ],
           "badgeText": "FOR RENT"
         }
@@ -7387,6 +7313,84 @@
         }
       },
       "searchLocationKey": "san-jose"
+    },
+    {
+      "id": "prop-171",
+      "category": "alquiler",
+      "status": "disponible",
+      "title": "Propiedad en Alquiler",
+      "location": "El Roble de Heredia, Heredia",
+      "price": 0,
+      "priceLabel": "Consultar precio / mes",
+      "beds": 0,
+      "baths": 0,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/864960610_17991100995026180_8039287905841803538_n.jpg?stp=c243.0.729.729a_dst-jpg_e35_s640x640_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=sWAwwnmitioQ7kNvwGUF2tD&_nc_oc=Ado99k2dmZKTUrCmJBuMXX2Tkubez2WutRiWfirRu-nZhIF7rLHprs3N_vqNrqA00NY&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=WFdH4eI5LFEwenIBXLddrw&_nc_ss=7f789&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQbmllDUsKGSIDx1jmNBdKRPvIPowz_Gi3pX2M7OM26nLQ&oe=6B3B42F0",
+      "details": [],
+      "badge": {
+        "text": "SE ALQUILA",
+        "variant": "primary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/p/De2HjdrRJ7W/",
+      "translations": {
+        "en": {
+          "title": "Property for Rent",
+          "location": "El Roble de Heredia, Heredia",
+          "priceLabel": "Price on request / month",
+          "details": [],
+          "badgeText": "FOR RENT"
+        }
+      },
+      "searchLocationKey": "heredia"
+    },
+    {
+      "id": "prop-172",
+      "category": "venta",
+      "status": "disponible",
+      "title": "Propiedad en Venta",
+      "location": "Torres de Heredia, Heredia",
+      "price": 110000,
+      "priceLabel": "$110,000 USD",
+      "beds": 0,
+      "baths": 0,
+      "image": "https://scontent.cdninstagram.com/v/t51.82787-15/841229737_17988981387026180_7020655472615857563_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=W_y2-Mt8U04Q7kNvwGXBWzD&_nc_oc=AdqQN-czQLtNxDUpJhJwTw6SChscPlw1EQmb5SPXnNDwp_oc7hD7okuxrE3k6KyHzP0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=UIhYRSvEIhBjUN27IIWQrw&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQbV2HtcQ13eAU4UwsuwUjXlqn8FAE2-Cb357yY2oFprxg&oe=6B3B546F",
+      "details": [
+        "El apartamento se encuentra en piso 12 con vista a los atardeceres.",
+        "* 🏊 Piscinas para adultos y niños",
+        "* 💦 Jacuzzi",
+        "* 🏋️ Gimnasio equipado",
+        "* 🏃 Máquinas de ejercicio al aire libre",
+        "* 🍖 Rancho / área BBQ"
+      ],
+      "badge": {
+        "text": "SE VENDE",
+        "variant": "secondary"
+      },
+      "contactPhone": "7112 1318",
+      "inquiryEnabled": true,
+      "inquirySource": "catalogo",
+      "featured": true,
+      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DeNKvioPMWt/",
+      "translations": {
+        "en": {
+          "title": "Property for Sale",
+          "location": "Torres de Heredia, Heredia",
+          "priceLabel": "$110,000 USD",
+          "details": [
+            "The apartment is on the 12th floor and offers sunset views.",
+            "* 🏊 Swimming pools for adults and children",
+            "* 💦 Jacuzzi",
+            "* 🏋️ Fully equipped gym",
+            "* 🏃 Outdoor exercise equipment",
+            "* 🍖 Covered outdoor BBQ area"
+          ],
+          "badgeText": "FOR SALE"
+        }
+      },
+      "searchLocationKey": "heredia"
     }
   ],
   "catalogProperties": [
@@ -7434,7 +7438,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "heredia",
+      "verified": true,
+      "verifiedAt": "2026-12-31T03:53:37Z"
     },
     {
       "id": "prop-174",
@@ -10914,7 +10920,7 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose"
     },
     {
       "id": "prop-21",
@@ -11220,7 +11226,7 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose"
     },
     {
       "id": "prop-28",
@@ -13786,7 +13792,7 @@
       "priceLabel": "Consultar precio / mes",
       "beds": 0,
       "baths": 0,
-      "image": "https://scontent.cdninstagram.com/v/t51.71878-15/503020242_1352741709130661_9149867942371891812_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=L2-5zP-9tCgQ7kNvwFlP3Lm&_nc_oc=AdrHW0ThMgUqwFVQQEuk7eoeljPeIdF-SUsN-6-X44gMGNvOBlhWJFSF6m_9Jw3hHhs&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=fLCzkaa50bVtJFCvTKhnrg&_nc_ss=7ba8c&oh=00_AQFrmbKVKVPpASHjUVR-lJMlfFfZGZYtgU1UrMSa0EMjVQ&oe=6A8EDC54",
+      "image": "https://scontent.cdninstagram.com/v/t51.71878-15/503020242_1352741709130661_9149867942371891812_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=KOZLJ9NQStkQ7kNvwEy5Edd&_nc_oc=Adoqd7OAxXYE-_vBVUNoVeegM44-4UBXnfNzmI7ibPSyIiQpcAnycQ7nlXIAj1f2U1I&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=bPjbkRVhCIWAaV7ucOSwow&_nc_ss=7f789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQZgJ4JK9L9Vuv1N38o8U30uTiApDY6_UDT253hMV78c1g&oe=6B3B5894",
       "details": [],
       "badge": {
         "text": "SE ALQUILA",

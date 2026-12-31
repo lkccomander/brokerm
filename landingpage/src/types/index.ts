@@ -8,6 +8,8 @@ export interface Property {
   category?: 'alquiler' | 'venta' | 'bodegas';
   status?: 'disponible' | 'rentada' | 'vendida';
   featured?: boolean;
+  verified?: boolean;
+  verifiedAt?: string;
   price: number;
   priceLabel?: string;
   beds: number;
