@@ -22,7 +22,7 @@ interface LocationPreset {
 
 const LOCATION_PRESETS: LocationPreset[] = [
   { key: 'alajuela', labelEs: 'Alajuela', labelEn: 'Alajuela', keywords: ['alajuela', 'juan santamaria', 'juan santamaría', 'aeropuerto', 'guacima', 'el coco', 'concasa', 'andalus', 'colinas del viento'] },
-  { key: 'heredia', labelEs: 'Heredia', labelEn: 'Heredia', keywords: ['heredia', 'cariari', 'barreal', 'ulloa', 'francosta', 'torres san marino', 'torres de heredia', 'khaya ruta 1', 'khaya ruta uno', 'plaza torres de heredia', 'becariari', 'real cariari', 'blue cariari', 'lagunilla', 'san pablo', 'san francisco', 'mercedes', 'santo domingo', 'bellavista', 'malibu', 'oxigeno', 'oxígeno'] },
+  { key: 'heredia', labelEs: 'Heredia', labelEn: 'Heredia', keywords: ['heredia', 'cariari', 'barreal', 'ulloa', 'francosta', 'torres de heredia', 'khaya ruta 1', 'khaya ruta uno', 'plaza torres de heredia', 'becariari', 'real cariari', 'blue cariari', 'lagunilla', 'san pablo', 'san francisco', 'mercedes', 'santo domingo', 'bellavista', 'malibu', 'oxigeno', 'oxígeno'] },
   { key: 'escazu', labelEs: 'Escazú', labelEn: 'Escazu', keywords: ['escazu', 'escazú'] },
   { key: 'desamparados', labelEs: 'Desamparados', labelEn: 'Desamparados', keywords: ['desamparados'] },
   { key: 'santa-ana', labelEs: 'Santa Ana', labelEn: 'Santa Ana', keywords: ['santa ana', 'villa real'] },
@@ -156,13 +156,12 @@ function normalizeStoredLocationKey(value: string) {
 }
 
 function resolveSearchLocationKey(property: Property) {
-  const inferredKey = inferSearchLocationKey(property.location);
-  if (inferredKey !== 'ubicacion-por-confirmar') {
-    return inferredKey;
+  const storedKey = property.searchLocationKey?.trim();
+  if (storedKey && storedKey !== 'ubicacion-por-confirmar') {
+    return normalizeStoredLocationKey(storedKey);
   }
 
-  const storedKey = property.searchLocationKey?.trim();
-  return storedKey ? normalizeStoredLocationKey(storedKey) : inferredKey;
+  return inferSearchLocationKey(property.location);
 }
 
 export function inferSearchLocationLabel(location: string, isEnglish: boolean) {
@@ -174,6 +173,14 @@ export function inferSearchLocationLabel(location: string, isEnglish: boolean) {
 
   const compact = fallbackLocationFragment(location);
   return titleCaseWords(compact || (isEnglish ? 'Location TBD' : 'Ubicacion por confirmar'));
+}
+
+export function getSearchLocationLabel(property: Property, isEnglish: boolean) {
+  const key = resolveSearchLocationKey(property);
+  const preset = LOCATION_PRESETS.find((item) => item.key === key);
+  return preset
+    ? (isEnglish ? preset.labelEn : preset.labelEs)
+    : inferSearchLocationLabel(property.location, isEnglish);
 }
 
 export function buildLocationOptions(

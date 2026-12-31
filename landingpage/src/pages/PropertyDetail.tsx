@@ -7,7 +7,7 @@ import ContactForm from '../components/ContactForm';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
-import { inferSearchLocationLabel, isCatalogCategoryFilter } from '../utils/catalogSearch';
+import { getSearchLocationLabel, isCatalogCategoryFilter } from '../utils/catalogSearch';
 import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
 
 export default function PropertyDetail() {
@@ -121,7 +121,7 @@ export default function PropertyDetail() {
     collectionParams.set('ubicacion', searchLocationKey);
   }
   const collectionPath = `${localizePath('/catalogo', '/en/catalog')}${collectionParams.toString() ? `?${collectionParams.toString()}` : ''}`;
-  const locationLabel = inferSearchLocationLabel(property.location, isEnglish);
+  const locationLabel = getSearchLocationLabel(property, isEnglish);
   const collectionLabel = searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar'
     ? (isEnglish ? `View more properties in ${locationLabel}` : `Ver más propiedades en ${locationLabel}`)
     : (isEnglish ? 'View more properties in the catalog' : 'Ver más propiedades en el catálogo');

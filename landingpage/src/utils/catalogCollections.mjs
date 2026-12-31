@@ -1,6 +1,7 @@
 const HEREDIA_LOCATION = /(?:^|,\s*)(?:heredia|[^,]+\s+de\s+heredia)(?=\s*(?:,|$))/iu;
 const APARTMENT_TITLE = /\bapartamentos?\b/iu;
 const PUBLIC_CATEGORIES = new Set(['alquiler', 'venta', 'bodegas']);
+const normalizeLocationKey = (value) => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export const PUBLIC_COLLECTIONS = [
   {
@@ -108,13 +109,14 @@ export function selectCollectionProperties(properties, criteria = {}) {
     titlePattern,
     beds,
   } = criteria;
+  const normalizedLocationKey = locationKey ? normalizeLocationKey(locationKey) : '';
 
   return selectPublicProperties(properties).filter((property) => {
     if (category && property.category !== category) {
       return false;
     }
 
-    if (locationKey && property.searchLocationKey?.trim() !== locationKey) {
+    if (normalizedLocationKey && normalizeLocationKey(property.searchLocationKey) !== normalizedLocationKey) {
       return false;
     }
 

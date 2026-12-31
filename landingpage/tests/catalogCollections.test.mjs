@@ -49,6 +49,14 @@ test('generic collection selection supports operation, location, type and bedroo
   assert.deepEqual(selected.map((property) => property.id), ['prop-1']);
 });
 
+test('collection location keys normalize case and accents', () => {
+  const selected = selectCollectionProperties([
+    listing({ id: 'prop-1', location: 'Torres de la Colina, Escazú, San José', searchLocationKey: 'Escazu' }),
+  ], { locationKey: 'escazu' });
+
+  assert.deepEqual(selected.map((property) => property.id), ['prop-1']);
+});
+
 test('Heredia collection requires an explicit province marker in location and an apartment title', () => {
   const selected = selectHerediaApartmentRentals([
     listing(),
