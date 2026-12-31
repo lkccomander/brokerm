@@ -20,6 +20,13 @@ interface LocationPreset {
   keywords: string[];
 }
 
+interface ProvincePreset {
+  key: string;
+  labelEs: string;
+  labelEn: string;
+  keywords: string[];
+}
+
 const LOCATION_PRESETS: LocationPreset[] = [
   { key: 'alajuela', labelEs: 'Alajuela', labelEn: 'Alajuela', keywords: ['alajuela', 'juan santamaria', 'juan santamaría', 'aeropuerto', 'guacima', 'el coco', 'concasa', 'andalus', 'colinas del viento'] },
   { key: 'heredia', labelEs: 'Heredia', labelEn: 'Heredia', keywords: ['heredia', 'cariari', 'barreal', 'ulloa', 'francosta', 'torres de heredia', 'khaya ruta 1', 'khaya ruta uno', 'plaza torres de heredia', 'becariari', 'real cariari', 'blue cariari', 'lagunilla', 'san pablo', 'san francisco', 'mercedes', 'santo domingo', 'bellavista', 'malibu', 'oxigeno', 'oxígeno'] },
@@ -31,6 +38,15 @@ const LOCATION_PRESETS: LocationPreset[] = [
   { key: 'limon', labelEs: 'Limón', labelEn: 'Limon', keywords: ['limon', 'limón', 'guapiles', 'guápiles'] },
   { key: 'puntarenas', labelEs: 'Puntarenas', labelEn: 'Puntarenas', keywords: ['puntarenas'] },
   { key: 'ubicacion-por-confirmar', labelEs: 'Ubicación por Confirmar', labelEn: 'Location TBD', keywords: ['ubicacion por confirmar', 'ubicación por confirmar'] },
+];
+
+const PROVINCE_PRESETS: ProvincePreset[] = [
+  { key: 'alajuela', labelEs: 'Alajuela', labelEn: 'Alajuela', keywords: ['alajuela'] },
+  { key: 'heredia', labelEs: 'Heredia', labelEn: 'Heredia', keywords: ['heredia'] },
+  { key: 'san-jose', labelEs: 'San José', labelEn: 'San Jose', keywords: ['san jose', 'san josé'] },
+  { key: 'guanacaste', labelEs: 'Guanacaste', labelEn: 'Guanacaste', keywords: ['guanacaste'] },
+  { key: 'limon', labelEs: 'Limón', labelEn: 'Limon', keywords: ['limon', 'limón'] },
+  { key: 'puntarenas', labelEs: 'Puntarenas', labelEn: 'Puntarenas', keywords: ['puntarenas'] },
 ];
 
 const BUDGET_THRESHOLDS = {
@@ -151,6 +167,18 @@ export function inferSearchLocationKey(location: string) {
   return normalizeText(compact).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'ubicacion-por-confirmar';
 }
 
+export function inferSearchProvinceKey(location: string) {
+  const normalized = normalizeText(location);
+
+  for (const preset of PROVINCE_PRESETS) {
+    if (preset.keywords.some((keyword) => normalized.includes(normalizeText(keyword)))) {
+      return preset.key;
+    }
+  }
+
+  return 'ubicacion-por-confirmar';
+}
+
 function normalizeStoredLocationKey(value: string) {
   return normalizeText(value).replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
@@ -187,11 +215,16 @@ export function buildLocationOptions(
   properties: Property[],
   category: PropertyCategoryFilter,
   isEnglish: boolean,
+  provinceKey = 'todas',
 ): SearchLocationOption[] {
   const options = new Map<string, string>();
 
   properties
-    .filter((property) => (category === 'todas' || property.category === category) && property.status === 'disponible')
+    .filter((property) =>
+      (category === 'todas' || property.category === category)
+      && property.status === 'disponible'
+      && (provinceKey === 'todas' || inferSearchProvinceKey(property.location) === provinceKey)
+    )
     .forEach((property) => {
       const key = resolveSearchLocationKey(property);
       const preset = LOCATION_PRESETS.find((item) => item.key === key);
@@ -210,6 +243,31 @@ export function buildLocationOptions(
   return [
     { value: 'todas', label: isEnglish ? 'All locations' : 'Todas las ubicaciones' },
     ...dynamicOptions,
+  ];
+}
+
+export function buildProvinceOptions(
+  properties: Property[],
+  category: PropertyCategoryFilter,
+  isEnglish: boolean,
+): SearchLocationOption[] {
+  const options = new Map<string, string>();
+
+  properties
+    .filter((property) => (category === 'todas' || property.category === category) && property.status === 'disponible')
+    .forEach((property) => {
+      const key = inferSearchProvinceKey(property.location);
+      const preset = PROVINCE_PRESETS.find((item) => item.key === key);
+      if (preset && !options.has(key)) {
+        options.set(key, isEnglish ? preset.labelEn : preset.labelEs);
+      }
+    });
+
+  return [
+    { value: 'todas', label: isEnglish ? 'All provinces' : 'Todas las provincias' },
+    ...Array.from(options.entries())
+      .map(([value, label]) => ({ value, label }))
+      .sort((left, right) => left.label.localeCompare(right.label, 'es')),
   ];
 }
 
@@ -267,6 +325,14 @@ export function matchesSearchLocation(property: Property, locationKey: string) {
   }
 
   return resolveSearchLocationKey(property) === normalizeStoredLocationKey(locationKey);
+}
+
+export function matchesSearchProvince(property: Property, provinceKey: string) {
+  if (!provinceKey || provinceKey === 'todas') {
+    return true;
+  }
+
+  return inferSearchProvinceKey(property.location) === normalizeStoredLocationKey(provinceKey);
 }
 
 export function matchesBudget(property: Property, budgetValue: string) {

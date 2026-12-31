@@ -1,6 +1,6 @@
 {
   "source": "social-thumbnailer-drafts",
-  "generatedAt": "2026-12-31T17:55:52Z",
+  "generatedAt": "2026-12-31T19:45:31Z",
   "allProperties": [
     {
       "id": "prop-173",
@@ -2820,7 +2820,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "san-jose"
+      "searchLocationKey": "san-jose",
+      "verified": true,
+      "verifiedAt": "2026-12-31T19:45:31Z"
     },
     {
       "id": "prop-5",
@@ -10174,7 +10176,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "san-jose"
+      "searchLocationKey": "san-jose",
+      "verified": true,
+      "verifiedAt": "2026-12-31T19:45:31Z"
     },
     {
       "id": "prop-5",

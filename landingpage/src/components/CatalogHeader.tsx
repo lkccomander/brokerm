@@ -12,7 +12,10 @@ export interface CatalogHeaderProps {
     readonly bodegas: number;
   };
   readonly locationOptions?: readonly SearchLocationOption[];
+  readonly provinceOptions?: readonly SearchLocationOption[];
+  readonly selectedProvince?: string;
   readonly selectedLocation?: string;
+  readonly onProvinceChange?: (province: string) => void;
   readonly onLocationChange?: (location: string) => void;
   readonly className?: string;
 }
@@ -21,8 +24,11 @@ export const CatalogHeader: React.FC<CatalogHeaderProps> = ({
   onFilterChange,
   activeFilter = 'todas',
   counts,
+  provinceOptions = [],
+  selectedProvince = 'todas',
   locationOptions = [],
   selectedLocation = 'todas',
+  onProvinceChange,
   onLocationChange,
   className = '' 
 }) => {
@@ -47,8 +53,8 @@ export const CatalogHeader: React.FC<CatalogHeaderProps> = ({
             <button 
               className="flex items-center gap-2 px-6 py-3 rounded-xl border border-surface-container hover:border-primary text-on-surface font-semibold font-body bg-surface-container-lowest transition-all shadow-sm cursor-pointer"
               type="button"
-              onClick={() => document.getElementById('catalog-location-filter')?.focus()}
-              aria-controls="catalog-location-filter"
+              onClick={() => document.getElementById('catalog-province-filter')?.focus()}
+              aria-controls="catalog-province-filter"
             >
               <span className="material-symbols-outlined text-xl">tune</span>
               {counts ? `${isEnglish ? 'Filters' : 'Filtros'} (${counts[activeFilter]})` : isEnglish ? 'Filters' : 'Filtros'}
@@ -82,10 +88,30 @@ export const CatalogHeader: React.FC<CatalogHeaderProps> = ({
           })}
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
-          <label htmlFor="catalog-location-filter" className="text-sm font-semibold text-tertiary font-body">
-            {isEnglish ? 'Location' : 'Ubicación'}
-          </label>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="catalog-province-filter" className="text-sm font-semibold text-tertiary font-body">
+              {isEnglish ? 'Province' : 'Provincia'}
+            </label>
+            <select
+              id="catalog-province-filter"
+              className="w-full px-4 py-3 rounded-xl border border-surface-container bg-surface-container-lowest text-on-surface font-medium font-body outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+              value={selectedProvince || 'todas'}
+              onChange={(event) => onProvinceChange?.(event.target.value)}
+              aria-label={isEnglish ? 'Filter by province' : 'Filtrar por provincia'}
+            >
+              {provinceOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="catalog-location-filter" className="text-sm font-semibold text-tertiary font-body">
+              {isEnglish ? 'Zone / canton' : 'Zona / cantón'}
+            </label>
           <select
             id="catalog-location-filter"
             className="w-full sm:w-auto min-w-64 px-4 py-3 rounded-xl border border-surface-container bg-surface-container-lowest text-on-surface font-medium font-body outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
@@ -99,6 +125,7 @@ export const CatalogHeader: React.FC<CatalogHeaderProps> = ({
               </option>
             ))}
           </select>
+          </div>
         </div>
       </div>
     </section>

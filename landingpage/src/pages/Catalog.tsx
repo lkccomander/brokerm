@@ -9,8 +9,10 @@ import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import {
   buildLocationOptions,
+  buildProvinceOptions,
   isCatalogCategoryFilter,
   matchesBudget,
+  matchesSearchProvince,
   matchesSearchLocation,
 } from '../utils/catalogSearch';
 import type { PropertyCategoryFilter } from '../utils/catalogSearch';
@@ -29,14 +31,22 @@ export default function Catalog() {
     const params = new URLSearchParams(location.search);
     return params.get('ubicacion')?.trim() ?? '';
   }, [location.search]);
+  const selectedProvince = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get('provincia')?.trim() ?? '';
+  }, [location.search]);
   const selectedBudget = useMemo(() => {
     const params = new URLSearchParams(location.search);
     return params.get('presupuesto')?.trim() ?? '';
   }, [location.search]);
 
   const locationOptions = useMemo(
-    () => buildLocationOptions(catalogProperties, 'todas', isEnglish),
-    [catalogProperties, isEnglish]
+    () => buildLocationOptions(catalogProperties, activeFilter, isEnglish, selectedProvince || 'todas'),
+    [activeFilter, catalogProperties, isEnglish, selectedProvince]
+  );
+  const provinceOptions = useMemo(
+    () => buildProvinceOptions(catalogProperties, activeFilter, isEnglish),
+    [activeFilter, catalogProperties, isEnglish]
   );
 
   const updateQueryParam = (key: string, value: string) => {
@@ -56,9 +66,12 @@ export default function Catalog() {
   const searchFilteredProperties = useMemo(
     () =>
       catalogProperties.filter(
-        (property) => matchesSearchLocation(property, selectedLocation) && matchesBudget(property, selectedBudget)
+        (property) =>
+          matchesSearchProvince(property, selectedProvince)
+          && matchesSearchLocation(property, selectedLocation)
+          && matchesBudget(property, selectedBudget)
       ),
-    [catalogProperties, selectedBudget, selectedLocation]
+    [catalogProperties, selectedBudget, selectedLocation, selectedProvince]
   );
 
   const counts = useMemo(
@@ -81,7 +94,22 @@ export default function Catalog() {
 
   const hasSearchFilters = Boolean(
     (selectedLocation && selectedLocation !== 'todas') || (selectedBudget && selectedBudget !== 'todas')
+    || (selectedProvince && selectedProvince !== 'todas')
   );
+
+  const handleProvinceChange = (nextProvince: string) => {
+    const params = new URLSearchParams(location.search);
+    if (!nextProvince || nextProvince === 'todas') {
+      params.delete('provincia');
+    } else {
+      params.set('provincia', nextProvince);
+    }
+    params.delete('ubicacion');
+    navigate({
+      pathname: location.pathname,
+      search: params.toString() ? `?${params.toString()}` : '',
+    }, { replace: true });
+  };
 
   return (
     <>
@@ -89,8 +117,11 @@ export default function Catalog() {
       <CatalogHeader
         activeFilter={activeFilter}
         counts={counts}
+        provinceOptions={provinceOptions}
+        selectedProvince={selectedProvince || 'todas'}
         locationOptions={locationOptions}
         selectedLocation={selectedLocation || 'todas'}
+        onProvinceChange={handleProvinceChange}
         onFilterChange={(filter) => {
           const nextFilter = isCatalogCategoryFilter(filter) ? filter : 'todas';
           updateQueryParam('tipo', nextFilter);
