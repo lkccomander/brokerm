@@ -18,6 +18,11 @@ const breadcrumbScript = detail.match(/<script type="application\/ld\+json" data
 if (!breadcrumbScript) throw new Error('detail page is missing prerendered BreadcrumbList JSON-LD');
 const breadcrumbData = JSON.parse(breadcrumbScript[1]);
 if (breadcrumbData['@context'] !== 'https://schema.org' || breadcrumbData['@type'] !== 'BreadcrumbList' || breadcrumbData.itemListElement?.[1]?.item !== 'https://www.brokermikecr.com/propiedades/prop-158') throw new Error('detail page BreadcrumbList JSON-LD does not match its canonical URL');
+if (!detail.includes('href="/catalogo?tipo=venta&ubicacion=alajuela"')) throw new Error('property detail page is missing its global category/location collection link');
+const herediaDetail = await read('propiedades/prop-173/index.html');
+if (!herediaDetail.includes('href="/catalogo?tipo=alquiler&ubicacion=heredia"')) throw new Error('Heredia detail page is missing its global collection link');
+const herediaEnglishDetail = await read('en/properties/prop-173/index.html');
+if (!herediaEnglishDetail.includes('href="/en/catalog?tipo=alquiler&ubicacion=heredia"')) throw new Error('English detail page is missing its global collection link');
 const unverifiedPriceDetail = await read('propiedades/prop-1/index.html');
 if (unverifiedPriceDetail.includes('500 000 / mes') || !unverifiedPriceDetail.includes('Consultar precio / mes')) throw new Error('unverified currency was displayed as a numeric property price');
 try { await read('propiedades/does-not-exist/index.html'); throw new Error('unknown property was generated'); } catch (error) { if (error.code !== 'ENOENT') throw error; }

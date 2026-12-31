@@ -6,6 +6,8 @@ import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 
 export interface ContactFormProps {
   readonly className?: string;
+  readonly initialPropertyId?: string;
+  readonly sectionId?: string;
 }
 
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/mike@brokermikecr.com';
@@ -22,7 +24,7 @@ const createWhatsAppUrl = (phone?: string) => {
   return `https://wa.me/${internationalNumber}`;
 };
 
-export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
+export const ContactForm: React.FC<ContactFormProps> = ({ className = '', initialPropertyId = '', sectionId = 'contacto' }) => {
   const location = useLocation();
   const { isEnglish } = useSiteLanguage();
   const { allProperties } = usePublishedCatalog();
@@ -33,9 +35,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const selectedPropertyId = useMemo(() => {
+    if (initialPropertyId.trim()) {
+      return initialPropertyId.trim();
+    }
+
     const params = new URLSearchParams(location.search);
     return params.get('propiedad')?.trim() ?? '';
-  }, [location.search]);
+  }, [initialPropertyId, location.search]);
   const selectedProperty = useMemo(() => {
     if (!selectedPropertyId) {
       return null;
@@ -117,7 +123,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
   };
 
   return (
-    <section id="contacto" ref={sectionRef} className={`relative py-32 overflow-hidden ${className}`}>
+    <section id={sectionId} ref={sectionRef} className={`relative py-32 overflow-hidden ${className}`}>
       <div className="absolute inset-0 z-0">
         <img
           className="w-full h-full object-cover"

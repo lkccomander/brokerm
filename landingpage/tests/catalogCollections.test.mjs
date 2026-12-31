@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  selectCollectionProperties,
   selectHerediaApartmentRentals,
   selectHerediaTwoBedroomRentals,
   selectPublicProperties,
@@ -24,6 +25,23 @@ test('public selection requires a known category and confirmed available status,
     listing({ id: 'prop-3', status: undefined }),
     listing({ id: 'prop-4', category: undefined }),
   ]);
+
+  assert.deepEqual(selected.map((property) => property.id), ['prop-1']);
+});
+
+test('generic collection selection supports operation, location, type and bedroom criteria', () => {
+  const selected = selectCollectionProperties([
+    listing({ id: 'prop-1', searchLocationKey: 'heredia' }),
+    listing({ id: 'prop-2', searchLocationKey: 'heredia', beds: 1 }),
+    listing({ id: 'prop-3', searchLocationKey: 'san-jose' }),
+    listing({ id: 'prop-4', searchLocationKey: 'heredia', title: 'Casa en Heredia' }),
+    listing({ id: 'prop-5', searchLocationKey: 'heredia', category: 'venta' }),
+  ], {
+    category: 'alquiler',
+    locationKey: 'heredia',
+    titlePattern: /\bapartamentos?\b/iu,
+    beds: 2,
+  });
 
   assert.deepEqual(selected.map((property) => property.id), ['prop-1']);
 });

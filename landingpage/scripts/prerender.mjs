@@ -53,8 +53,22 @@ const propertyLinks = (language) => publicProperties.map((property) => {
 const propertyBody = (property, language) => {
   const item = localized(property, language);
   const url = language === 'en' ? `/en/properties/${property.id}` : `/propiedades/${property.id}`;
+  const collectionParams = new URLSearchParams();
+  if (['alquiler', 'venta', 'bodegas'].includes(property.category)) {
+    collectionParams.set('tipo', property.category);
+  }
+  const searchLocationKey = typeof property.searchLocationKey === 'string' ? property.searchLocationKey.trim() : '';
+  if (searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar') {
+    collectionParams.set('ubicacion', searchLocationKey);
+  }
+  const collectionPath = `${language === 'en' ? '/en/catalog' : '/catalogo'}${collectionParams.toString() ? `?${collectionParams.toString()}` : ''}`;
+  const locationLabel = property.location || (language === 'en' ? 'the catalog' : 'el catálogo');
+  const collectionLabel = searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar'
+    ? (language === 'en' ? `View more properties in ${locationLabel}` : `Ver más propiedades en ${locationLabel}`)
+    : (language === 'en' ? 'View more properties in the catalog' : 'Ver más propiedades en el catálogo');
   const status = property.status === 'rentada' ? (language === 'en' ? 'Rented' : 'Rentada') : property.status === 'vendida' ? (language === 'en' ? 'Sold' : 'Vendida') : (language === 'en' ? 'Available' : 'Disponible');
   const details = (item.details ?? []).map((detail) => `<li>${escapeHtml(detail)}</li>`).join('');
+  const collectionLink = collectionPath ? `<p><a href="${collectionPath}">${collectionLabel}</a></p>` : '';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -64,7 +78,7 @@ const propertyBody = (property, language) => {
     ],
   };
   const serializedJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
-  return `<script type="application/ld+json" data-seo-jsonld="true">${serializedJsonLd}</script><main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(item.title)}</nav><article><h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.location)}</p><p>${escapeHtml(status)}</p><p>${escapeHtml(item.price ?? (language === 'en' ? 'Price on request' : 'Consultar precio'))}</p><p>${property.beds > 0 ? `${property.beds} ${language === 'en' ? 'bedrooms' : 'habitaciones'}` : ''}${property.beds > 0 && property.baths > 0 ? ' · ' : ''}${property.baths > 0 ? `${property.baths} ${language === 'en' ? 'bathrooms' : 'baños'}` : ''}</p><ul>${details}</ul>${property.contactPhone ? `<p>${escapeHtml(property.contactPhone)}</p>` : ''}<a href="${language === 'en' ? '/en' : '/'}?propiedad=${encodeURIComponent(property.id)}&origen=detalle#contacto">${language === 'en' ? 'Ask about this property' : 'Consultar por esta propiedad'}</a><img src="${escapeHtml(property.image)}" alt="${escapeHtml(item.title)}"></article></main>`;
+  return `<script type="application/ld+json" data-seo-jsonld="true">${serializedJsonLd}</script><main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(item.title)}</nav>${collectionLink}<article><h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.location)}</p><p>${escapeHtml(status)}</p><p>${escapeHtml(item.price ?? (language === 'en' ? 'Price on request' : 'Consultar precio'))}</p><p>${property.beds > 0 ? `${property.beds} ${language === 'en' ? 'bedrooms' : 'habitaciones'}` : ''}${property.beds > 0 && property.baths > 0 ? ' · ' : ''}${property.baths > 0 ? `${property.baths} ${language === 'en' ? 'bathrooms' : 'baños'}` : ''}</p><ul>${details}</ul>${property.contactPhone ? `<p>${escapeHtml(property.contactPhone)}</p>` : ''}<a href="${language === 'en' ? '/en' : '/'}?propiedad=${encodeURIComponent(property.id)}&origen=detalle#contacto">${language === 'en' ? 'Ask about this property' : 'Consultar por esta propiedad'}</a><img src="${escapeHtml(property.image)}" alt="${escapeHtml(item.title)}"></article></main>`;
 };
 
 const pageBody = (route, language) => route.includes('catalog') ? `<main><h1>${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</h1><p>${language === 'en' ? 'Browse published property opportunities.' : 'Consulta las propiedades publicadas.'}</p><ul>${propertyLinks(language)}</ul></main>` : `<main><h1>Broker Mike</h1><p>${language === 'en' ? 'Real estate advisory and property opportunities in Costa Rica.' : 'Asesoría inmobiliaria y oportunidades de propiedad en Costa Rica.'}</p><p><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Browse properties' : 'Ver propiedades'}</a></p></main>`;

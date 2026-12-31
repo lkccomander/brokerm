@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Property } from '../types';
 import { Link } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
+import ContactForm from './ContactForm';
 
 export interface PropertyCardProps {
   readonly property: Property;
@@ -14,15 +15,20 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   className = '' 
 }) => {
   const [showReelModal, setShowReelModal] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
+  const [failedImageSrc, setFailedImageSrc] = useState('');
+  const contactFormRef = useRef<HTMLDivElement | null>(null);
   const { isEnglish, localizePath } = useSiteLanguage();
   const localizedTitle = isEnglish ? property.translations?.en?.title ?? property.title : property.title;
   const localizedLocation = isEnglish ? property.translations?.en?.location ?? property.location : property.location;
   const localizedDetails = isEnglish ? property.translations?.en?.details ?? property.details : property.details;
 
   useEffect(() => {
-    setImageFailed(false);
-  }, [property.image]);
+    if (showContactForm) {
+      contactFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [showContactForm]);
+  const imageFailed = failedImageSrc === property.image;
   const reelEmbedUrl = useMemo(() => {
     if (property.embedUrl) {
       return property.embedUrl;
@@ -65,6 +71,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   const openReelModal = () => {
     setShowReelModal(true);
   };
+  const toggleContactForm = () => {
+    setShowReelModal(false);
+    setShowContactForm((isOpen) => !isOpen);
+  };
   const thumbnailImage = imageFailed ? (
     <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-surface-container via-surface-container-high to-surface-container px-6 text-center text-on-surface">
       <span className="material-symbols-outlined text-5xl text-primary/80">image_not_supported</span>
@@ -81,7 +91,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
       alt={localizedTitle}
       src={property.image}
       loading="lazy"
-      onError={() => setImageFailed(true)}
+      onError={() => setFailedImageSrc(property.image)}
     />
   );
   const reelBadge = reelEmbedUrl ? (
@@ -142,7 +152,6 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
                 title={`${localizedTitle} reel`}
                 loading="lazy"
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowTransparency={true}
                 frameBorder="0"
                 scrolling="no"
               />
@@ -158,14 +167,15 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
                   <div />
                 )}
                 {property.inquiryEnabled && (
-                  <Link
+                  <button
+                    type="button"
                     className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wide text-on-primary shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
-                    to={`${localizePath('/', '/en')}?propiedad=${encodeURIComponent(property.id)}&origen=${encodeURIComponent(property.inquirySource ?? 'catalogo')}#contacto`}
-                    onClick={() => setShowReelModal(false)}
+                    aria-expanded={showContactForm}
+                    onClick={toggleContactForm}
                   >
                     <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                    {isEnglish ? 'I am interested' : 'Me interesa'}
-                  </Link>
+                    {showContactForm ? (isEnglish ? 'Close inquiry form' : 'Cerrar formulario') : (isEnglish ? 'I am interested' : 'Me interesa')}
+                  </button>
                 )}
               </div>
             )}
@@ -218,17 +228,24 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
               </div>
             )}
             {property.inquiryEnabled && (
-              <Link
+              <button
+                type="button"
                 className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wide text-on-primary shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
-                to={`${localizePath('/', '/en')}?propiedad=${encodeURIComponent(property.id)}&origen=${encodeURIComponent(property.inquirySource ?? 'catalogo')}#contacto`}
+                aria-expanded={showContactForm}
+                onClick={toggleContactForm}
               >
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                {isEnglish ? 'I am interested' : 'Me interesa'}
-              </Link>
+                {showContactForm ? (isEnglish ? 'Close inquiry form' : 'Cerrar formulario') : (isEnglish ? 'I am interested' : 'Me interesa')}
+              </button>
             )}
           </div>
         )}
       </div>
+      {showContactForm && (
+        <div ref={contactFormRef} className="border-t border-surface-container scroll-mt-24">
+          <ContactForm initialPropertyId={property.id} sectionId={`contacto-${property.id}`} className="py-16" />
+        </div>
+      )}
     </div>
   );
 };

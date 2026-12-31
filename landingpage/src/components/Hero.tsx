@@ -44,35 +44,25 @@ export const Hero: React.FC<HeroProps> = ({ className = '' }) => {
   );
   const [selectedLocation, setSelectedLocation] = useState('todas');
   const [selectedBudget, setSelectedBudget] = useState('todas');
-
-  useEffect(() => {
-    if (locationOptions.some((option) => option.value === selectedLocation)) {
-      return;
-    }
-
-    setSelectedLocation('todas');
-  }, [locationOptions, selectedLocation]);
-
-  useEffect(() => {
-    if (budgetOptions.some((option) => option.value === selectedBudget)) {
-      return;
-    }
-
-    setSelectedBudget('todas');
-  }, [budgetOptions, selectedBudget]);
+  const effectiveSelectedLocation = locationOptions.some((option) => option.value === selectedLocation)
+    ? selectedLocation
+    : 'todas';
+  const effectiveSelectedBudget = budgetOptions.some((option) => option.value === selectedBudget)
+    ? selectedBudget
+    : 'todas';
 
   const catalogSearchHref = useMemo(() => {
     const path = localizePath('/catalogo', '/en/catalog');
     const params = new URLSearchParams();
     params.set('tipo', selectedCategory);
-    if (selectedLocation !== 'todas') {
-      params.set('ubicacion', selectedLocation);
+    if (effectiveSelectedLocation !== 'todas') {
+      params.set('ubicacion', effectiveSelectedLocation);
     }
-    if (selectedBudget !== 'todas') {
-      params.set('presupuesto', selectedBudget);
+    if (effectiveSelectedBudget !== 'todas') {
+      params.set('presupuesto', effectiveSelectedBudget);
     }
     return `${path}?${params.toString()}`;
-  }, [localizePath, selectedBudget, selectedCategory, selectedLocation]);
+  }, [effectiveSelectedBudget, effectiveSelectedLocation, localizePath, selectedCategory]);
 
   return (
     <header className={`relative min-h-screen flex items-center pt-20 overflow-hidden ${className}`}>
@@ -128,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({ className = '' }) => {
                 <div className="relative">
                   <select
                     className="w-full appearance-none bg-transparent text-white font-medium outline-none cursor-pointer pr-8"
-                    value={selectedLocation}
+                    value={effectiveSelectedLocation}
                     onChange={(event) => setSelectedLocation(event.target.value)}
                     aria-label={isEnglish ? 'Location' : 'Ubicación'}
                   >
@@ -150,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({ className = '' }) => {
                 <div className="relative">
                   <select
                     className="w-full appearance-none bg-transparent text-white font-medium outline-none cursor-pointer pr-8"
-                    value={selectedBudget}
+                    value={effectiveSelectedBudget}
                     onChange={(event) => setSelectedBudget(event.target.value)}
                     aria-label={isEnglish ? 'Budget' : 'Presupuesto'}
                   >

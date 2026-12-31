@@ -26,6 +26,8 @@ export function useSiteLanguage() {
                 ? '/privacidad'
                 : location.pathname === '/en/cookies'
                   ? '/cookies'
+              : location.pathname.startsWith('/en/properties/')
+                ? location.pathname.replace(/^\/en\/properties\//, '/propiedades/')
             : location.pathname.replace(/^\/en/, '') || '/';
 
       return `${spanishPath}${location.search}${location.hash}`;
@@ -46,6 +48,8 @@ export function useSiteLanguage() {
               ? '/en/privacy'
               : location.pathname === '/cookies'
                 ? '/en/cookies'
+                : location.pathname.startsWith('/propiedades/')
+                  ? location.pathname.replace(/^\/propiedades\//, '/en/properties/')
           : `/en${location.pathname}`;
 
     return `${englishPath}${location.search}${location.hash}`;

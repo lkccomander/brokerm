@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import TopNavBar from '../components/TopNavBar';
 import CatalogHeader from '../components/CatalogHeader';
@@ -20,7 +20,11 @@ export default function Catalog() {
   const navigate = useNavigate();
   const { isEnglish } = useSiteLanguage();
   const { catalogProperties } = usePublishedCatalog();
-  const [activeFilter, setActiveFilter] = useState<PropertyCategoryFilter>('todas');
+  const activeFilter = useMemo<PropertyCategoryFilter>(() => {
+    const params = new URLSearchParams(location.search);
+    const requestedType = params.get('tipo')?.trim() ?? 'todas';
+    return isCatalogCategoryFilter(requestedType) ? requestedType : 'todas';
+  }, [location.search]);
   const selectedLocation = useMemo(() => {
     const params = new URLSearchParams(location.search);
     return params.get('ubicacion')?.trim() ?? '';
@@ -48,12 +52,6 @@ export default function Catalog() {
       search: params.toString() ? `?${params.toString()}` : '',
     }, { replace: true });
   };
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const requestedType = params.get('tipo')?.trim() ?? 'todas';
-    setActiveFilter(isCatalogCategoryFilter(requestedType) ? requestedType : 'todas');
-  }, [location.search]);
 
   const searchFilteredProperties = useMemo(
     () =>
@@ -95,7 +93,6 @@ export default function Catalog() {
         selectedLocation={selectedLocation || 'todas'}
         onFilterChange={(filter) => {
           const nextFilter = isCatalogCategoryFilter(filter) ? filter : 'todas';
-          setActiveFilter(nextFilter);
           updateQueryParam('tipo', nextFilter);
         }}
         onLocationChange={(nextLocation) => updateQueryParam('ubicacion', nextLocation)}
