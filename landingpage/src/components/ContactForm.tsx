@@ -58,6 +58,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '', initia
   const selectedPropertyWhatsAppUrl = createWhatsAppUrl(selectedProperty?.contactPhone);
   const selectedPropertyReelUrl = selectedProperty?.sourceUrl ?? selectedProperty?.embedUrl ?? '';
   const leadWhatsAppUrl = createWhatsAppUrl(phoneNumber) || selectedPropertyWhatsAppUrl;
+  const inquiryHeading = selectedProperty?.category === 'alquiler'
+    ? (isEnglish ? 'Find Your Next Space' : 'Encuentre su próximo espacio')
+    : selectedProperty?.category === 'venta'
+      ? (isEnglish ? 'Start Your Next Investment' : 'Comience su próxima inversión')
+      : (isEnglish ? 'Start Your Search' : 'Comience su Viaje');
+  const inquiryDescription = selectedProperty?.category === 'alquiler'
+    ? (isEnglish
+      ? 'Share your details and an advisor will help you learn about availability, terms, and schedule a visit.'
+      : 'Comparta sus datos y un asesor le ayudará a conocer disponibilidad, condiciones y coordinar una visita.')
+    : selectedProperty?.category === 'venta'
+      ? (isEnglish
+        ? 'We are ready to help you evaluate this property and take the next step with a senior advisor.'
+        : 'Estamos listos para ayudarle a evaluar esta propiedad y dar el siguiente paso con un asesor senior.')
+      : (isEnglish
+        ? 'We are ready to turn your vision into a tangible investment. Share your details and a senior advisor will reach out in under 12 hours.'
+        : 'Estamos listos para transformar su vision en una inversion tangible. Complete los detalles y un estratega senior se pondra en contacto en menos de 12 horas.');
 
   useEffect(() => {
     if (location.hash === '#contacto') {
@@ -133,8 +149,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '', initia
         <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm"></div>
       </div>
       <div className="relative z-10 max-w-4xl mx-auto px-8 text-center">
-        <h2 className="font-headline text-5xl font-extrabold text-white mb-6">{isEnglish ? 'Start Your Search' : 'Comience su Viaje'}</h2>
-        <p className="text-white/80 text-lg mb-12">{isEnglish ? 'We are ready to turn your vision into a tangible investment. Share your details and a senior advisor will reach out in under 12 hours.' : 'Estamos listos para transformar su vision en una inversion tangible. Complete los detalles y un estratega senior se pondra en contacto en menos de 12 horas.'}</p>
+        <h2 className="font-headline text-5xl font-extrabold text-white mb-6">{inquiryHeading}</h2>
+        <p className="text-white/80 text-lg mb-12">{inquiryDescription}</p>
         <div ref={formCardRef} className="scroll-mt-28 bg-white p-10 rounded-3xl shadow-2xl text-left">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
