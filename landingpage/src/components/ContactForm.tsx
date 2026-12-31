@@ -59,7 +59,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '', initia
   const selectedPropertyReelUrl = selectedProperty?.sourceUrl ?? selectedProperty?.embedUrl ?? '';
   const leadWhatsAppUrl = createWhatsAppUrl(phoneNumber) || selectedPropertyWhatsAppUrl;
   const inquiryHeading = selectedProperty?.category === 'alquiler'
-    ? (isEnglish ? 'Find Your Next Space' : 'Encuentre su próximo espacio')
+    ? (isEnglish ? 'Find Your New Home' : 'Encuentre su nuevo hogar')
     : selectedProperty?.category === 'venta'
       ? (isEnglish ? 'Start Your Next Investment' : 'Comience su próxima inversión')
       : (isEnglish ? 'Start Your Search' : 'Comience su Viaje');
