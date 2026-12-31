@@ -8,6 +8,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import CookiesPolicy from './pages/CookiesPolicy';
 import PropertyDetail from './pages/PropertyDetail';
 import PropertyCollection from './pages/PropertyCollection';
+import PropertyInquiry from './pages/PropertyInquiry';
 import { trackPageView } from './utils/analytics';
 import { getPublicCollection } from './utils/catalogCollections.mjs';
 
@@ -41,6 +42,8 @@ function App() {
         <Route path="/en/legal-notice" element={<LegalNotice />} />
         <Route path="/en/privacy" element={<PrivacyPolicy />} />
         <Route path="/en/cookies" element={<CookiesPolicy />} />
+        <Route path="/propiedades/" element={<PropertyInquiry />} />
+        <Route path="/en/properties/" element={<PropertyInquiry />} />
         <Route path="/propiedades/:propertyId" element={<PropertyDetail />} />
         <Route path="/en/properties/:propertyId" element={<PropertyDetail />} />
         <Route path={herediaApartments.routes.es} element={<PropertyCollection collectionId={herediaApartments.id} />} />
