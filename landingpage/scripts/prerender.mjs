@@ -35,7 +35,12 @@ const collectionPages = PUBLIC_COLLECTIONS.flatMap((collection) => [
   [collection.routes.es, collection.title.es, collection.description.es, 'es'],
   [collection.routes.en, collection.title.en, collection.description.en, 'en'],
 ]);
-const publicPages = [...basePages, ...collectionPages];
+const inquiryPages = [
+  ['/propiedades/', 'Consulta privada de propiedades | Broker Mike', 'Solicite una consulta privada sobre una propiedad de Broker Mike.', 'es'],
+  ['/en/properties/', 'Private property consultation | Broker Mike', 'Request a private consultation about a Broker Mike property.', 'en'],
+];
+const publicPages = [...basePages, ...collectionPages, ...inquiryPages];
+const sitemapPages = [...basePages, ...collectionPages];
 
 const localized = (property, language) => ({
   title: language === 'en' ? property.translations?.en?.title ?? property.title : property.title,
@@ -81,7 +86,17 @@ const propertyBody = (property, language) => {
   return `<script type="application/ld+json" data-seo-jsonld="true">${serializedJsonLd}</script><main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(item.title)}</nav>${collectionLink}<article><h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.location)}</p><p>${escapeHtml(status)}</p><p>${escapeHtml(item.price ?? (language === 'en' ? 'Price on request' : 'Consultar precio'))}</p><p>${property.beds > 0 ? `${property.beds} ${language === 'en' ? 'bedrooms' : 'habitaciones'}` : ''}${property.beds > 0 && property.baths > 0 ? ' · ' : ''}${property.baths > 0 ? `${property.baths} ${language === 'en' ? 'bathrooms' : 'baños'}` : ''}</p><ul>${details}</ul>${property.contactPhone ? `<p>${escapeHtml(property.contactPhone)}</p>` : ''}<a href="${language === 'en' ? '/en' : '/'}?propiedad=${encodeURIComponent(property.id)}&origen=detalle#contacto">${language === 'en' ? 'Ask about this property' : 'Consultar por esta propiedad'}</a><img src="${escapeHtml(property.image)}" alt="${escapeHtml(item.title)}"></article></main>`;
 };
 
-const pageBody = (route, language) => route.includes('catalog') ? `<main><h1>${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</h1><p>${language === 'en' ? 'Browse published property opportunities.' : 'Consulta las propiedades publicadas.'}</p><ul>${propertyLinks(language)}</ul></main>` : `<main><h1>Broker Mike</h1><p>${language === 'en' ? 'Real estate advisory and property opportunities in Costa Rica.' : 'Asesoría inmobiliaria y oportunidades de propiedad en Costa Rica.'}</p><p><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Browse properties' : 'Ver propiedades'}</a></p></main>`;
+const pageBody = (route, language) => {
+  if (route.includes('catalog')) {
+    return `<main><h1>${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</h1><p>${language === 'en' ? 'Browse published property opportunities.' : 'Consulta las propiedades publicadas.'}</p><ul>${propertyLinks(language)}</ul></main>`;
+  }
+
+  if (route === '/propiedades/' || route === '/en/properties/') {
+    return `<main><h1>${language === 'en' ? 'Private property consultation' : 'Consulta privada de propiedades'}</h1><p>${language === 'en' ? 'Complete the form to request a private property consultation.' : 'Complete el formulario para solicitar una consulta privada sobre una propiedad.'}</p></main>`;
+  }
+
+  return `<main><h1>Broker Mike</h1><p>${language === 'en' ? 'Real estate advisory and property opportunities in Costa Rica.' : 'Asesoría inmobiliaria y oportunidades de propiedad en Costa Rica.'}</p><p><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Browse properties' : 'Ver propiedades'}</a></p></main>`;
+};
 
 const collectionLinks = (language) => `<section><h2>${language === 'en' ? 'Published property collections' : 'Colecciones publicadas de propiedades'}</h2>${PUBLIC_COLLECTIONS.map((collection) => `<p><a href="${collection.routes[language]}">${escapeHtml(collection.heading[language])}</a></p>`).join('')}</section>`;
 
@@ -143,7 +158,7 @@ for (const property of publicProperties) {
 }
 
 await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
-const sitemapRoutes = [...publicPages.map(([route]) => route), ...publicProperties.flatMap((property) => [`/propiedades/${property.id}/`, `/en/properties/${property.id}/`])];
+const sitemapRoutes = [...sitemapPages.map(([route]) => route), ...publicProperties.flatMap((property) => [`/propiedades/${property.id}/`, `/en/properties/${property.id}/`])];
 await fs.writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapRoutes.map((route) => `<url><loc>${baseUrl}${route}</loc></url>`).join('')}</urlset>\n`);
 
 console.log(`Prerendered ${sitemapRoutes.length} public URLs and crawler files.`);
