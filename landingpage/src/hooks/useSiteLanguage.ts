@@ -10,47 +10,57 @@ export function useSiteLanguage() {
   const localizePath = (esPath: string, enPath: string) => (isEnglish ? enPath : esPath);
 
   const switchLanguagePath = () => {
+    const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+
     if (isEnglish) {
-      if (location.pathname === '/en') {
+      if (normalizedPath === '/en') {
         return `/${location.search}${location.hash}`.replace(/\/(?=[?#])/, '/');
       }
 
       const spanishPath =
-        location.pathname === '/en/catalog'
+        normalizedPath === '/en/catalog'
           ? '/catalogo'
-          : location.pathname === '/en/site-map'
+          : normalizedPath === '/en/site-map'
             ? '/mapa-del-sitio'
-            : location.pathname === '/en/legal-notice'
+            : normalizedPath === '/en/legal-notice'
               ? '/aviso-legal'
-              : location.pathname === '/en/privacy'
+              : normalizedPath === '/en/privacy'
                 ? '/privacidad'
-                : location.pathname === '/en/cookies'
+                : normalizedPath === '/en/cookies'
                   ? '/cookies'
-              : location.pathname.startsWith('/en/properties/')
-                ? location.pathname.replace(/^\/en\/properties\//, '/propiedades/')
-            : location.pathname.replace(/^\/en/, '') || '/';
+                  : normalizedPath === '/en/rent/apartments/heredia'
+                    ? '/alquiler/apartamentos/heredia/'
+                    : normalizedPath === '/en/rent/apartments/heredia/2-bedrooms'
+                      ? '/alquiler/apartamentos/heredia/2-habitaciones/'
+                      : normalizedPath.startsWith('/en/properties/')
+                        ? normalizedPath.replace(/^\/en\/properties\//, '/propiedades/')
+                        : normalizedPath.replace(/^\/en/, '') || '/';
 
       return `${spanishPath}${location.search}${location.hash}`;
     }
 
-    if (location.pathname === '/') {
+    if (normalizedPath === '/') {
       return `/en${location.search}${location.hash}`;
     }
 
     const englishPath =
-      location.pathname === '/catalogo'
+      normalizedPath === '/catalogo'
         ? '/en/catalog'
-        : location.pathname === '/mapa-del-sitio'
+        : normalizedPath === '/mapa-del-sitio'
           ? '/en/site-map'
-          : location.pathname === '/aviso-legal'
+          : normalizedPath === '/aviso-legal'
             ? '/en/legal-notice'
-            : location.pathname === '/privacidad'
+            : normalizedPath === '/privacidad'
               ? '/en/privacy'
-              : location.pathname === '/cookies'
+              : normalizedPath === '/cookies'
                 ? '/en/cookies'
-                : location.pathname.startsWith('/propiedades/')
-                  ? location.pathname.replace(/^\/propiedades\//, '/en/properties/')
-          : `/en${location.pathname}`;
+                : normalizedPath === '/alquiler/apartamentos/heredia'
+                  ? '/en/rent/apartments/heredia/'
+                  : normalizedPath === '/alquiler/apartamentos/heredia/2-habitaciones'
+                    ? '/en/rent/apartments/heredia/2-bedrooms/'
+                    : normalizedPath.startsWith('/propiedades/')
+                      ? normalizedPath.replace(/^\/propiedades\//, '/en/properties/')
+                      : `/en${normalizedPath}`;
 
     return `${englishPath}${location.search}${location.hash}`;
   };
