@@ -207,7 +207,7 @@ export default function PropertyDetail() {
               )}
               <button
                 type="button"
-                className="mt-6 inline-flex rounded-xl bg-primary px-5 py-3 font-bold text-on-primary"
+                className="mt-6 flex w-fit rounded-xl bg-primary px-5 py-3 font-bold text-on-primary"
                 aria-expanded={isContactFormOpen}
                 onClick={() => setIsContactFormOpen((open) => !open)}
               >
