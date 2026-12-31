@@ -11,6 +11,7 @@ const robots = await read('robots.txt');
 const sitemap = await read('sitemap.xml');
 if (robots.includes('<!doctype html>') || !robots.includes('OAI-SearchBot') || !robots.includes('Sitemap: https://www.brokermikecr.com/sitemap.xml')) throw new Error('robots.txt is missing crawler rules');
 if (sitemap.includes('<!doctype html>') || !sitemap.startsWith('<?xml') || !sitemap.includes('/propiedades/')) throw new Error('sitemap.xml is invalid or missing property URLs');
+if (sitemap.includes('<lastmod>')) throw new Error('sitemap.xml must omit lastmod until reliable per-URL modification dates are available');
 const detail = await read('propiedades/prop-158/index.html');
 for (const expected of ['Lote de 311', 'Desamparados de Alajuela', '₡50,000,000', 'canonical']) if (!detail.includes(expected)) throw new Error(`detail page missing ${expected}`);
 const unverifiedPriceDetail = await read('propiedades/prop-1/index.html');

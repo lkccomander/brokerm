@@ -127,7 +127,6 @@ for (const property of publicProperties) {
 
 await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
 const sitemapRoutes = [...publicPages.map(([route]) => route), ...publicProperties.flatMap((property) => [`/propiedades/${property.id}/`, `/en/properties/${property.id}/`])];
-const lastmod = catalog.generatedAt ? `<lastmod>${escapeHtml(catalog.generatedAt.slice(0, 10))}</lastmod>` : '';
-await fs.writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapRoutes.map((route) => `<url><loc>${baseUrl}${route}</loc>${lastmod}</url>`).join('')}</urlset>\n`);
+await fs.writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapRoutes.map((route) => `<url><loc>${baseUrl}${route}</loc></url>`).join('')}</urlset>\n`);
 
 console.log(`Prerendered ${sitemapRoutes.length} public URLs and crawler files.`);
