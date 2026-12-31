@@ -9,6 +9,7 @@ import CookiesPolicy from './pages/CookiesPolicy';
 import PropertyDetail from './pages/PropertyDetail';
 import PropertyCollection from './pages/PropertyCollection';
 import { trackPageView } from './utils/analytics';
+import { getPublicCollection } from './utils/catalogCollections.mjs';
 
 function AnalyticsRouteTracker() {
   const location = useLocation();
@@ -21,6 +22,9 @@ function AnalyticsRouteTracker() {
 }
 
 function App() {
+  const herediaApartments = getPublicCollection('heredia-apartment-rentals')!;
+  const herediaTwoBedrooms = getPublicCollection('heredia-two-bedroom-rentals')!;
+
   return (
     <Router>
       <AnalyticsRouteTracker />
@@ -39,10 +43,10 @@ function App() {
         <Route path="/en/cookies" element={<CookiesPolicy />} />
         <Route path="/propiedades/:propertyId" element={<PropertyDetail />} />
         <Route path="/en/properties/:propertyId" element={<PropertyDetail />} />
-        <Route path="/alquiler/apartamentos/heredia/" element={<PropertyCollection />} />
-        <Route path="/alquiler/apartamentos/heredia/2-habitaciones/" element={<PropertyCollection twoBedrooms />} />
-        <Route path="/en/rent/apartments/heredia/" element={<PropertyCollection />} />
-        <Route path="/en/rent/apartments/heredia/2-bedrooms/" element={<PropertyCollection twoBedrooms />} />
+        <Route path={herediaApartments.routes.es} element={<PropertyCollection collectionId={herediaApartments.id} />} />
+        <Route path={herediaTwoBedrooms.routes.es} element={<PropertyCollection collectionId={herediaTwoBedrooms.id} />} />
+        <Route path={herediaApartments.routes.en} element={<PropertyCollection collectionId={herediaApartments.id} />} />
+        <Route path={herediaTwoBedrooms.routes.en} element={<PropertyCollection collectionId={herediaTwoBedrooms.id} />} />
       </Routes>
     </Router>
   );

@@ -2,6 +2,82 @@ const HEREDIA_LOCATION = /(?:^|,\s*)(?:heredia|[^,]+\s+de\s+heredia)(?=\s*(?:,|$
 const APARTMENT_TITLE = /\bapartamentos?\b/iu;
 const PUBLIC_CATEGORIES = new Set(['alquiler', 'venta', 'bodegas']);
 
+export const PUBLIC_COLLECTIONS = [
+  {
+    id: 'heredia-apartment-rentals',
+    criteria: {
+      category: 'alquiler',
+      titlePattern: APARTMENT_TITLE,
+      locationPattern: HEREDIA_LOCATION,
+    },
+    routes: {
+      es: '/alquiler/apartamentos/heredia/',
+      en: '/en/rent/apartments/heredia/',
+    },
+    title: {
+      es: 'Apartamentos en alquiler en Heredia | Broker Mike',
+      en: 'Apartments for rent in Heredia | Broker Mike',
+    },
+    description: {
+      es: 'Compare apartamentos disponibles en alquiler en Heredia, Costa Rica, con Broker Mike.',
+      en: 'Compare available apartments for rent in Heredia, Costa Rica, with Broker Mike.',
+    },
+    heading: {
+      es: 'Apartamentos en alquiler en Heredia',
+      en: 'Apartments for rent in Heredia',
+    },
+    countLabel: {
+      es: 'apartamentos disponibles',
+      en: 'currently available apartments',
+    },
+    locationLabel: {
+      es: 'en Heredia',
+      en: 'in Heredia',
+    },
+    breadcrumbLabel: {
+      es: 'Alquileres en Heredia',
+      en: 'Heredia rentals',
+    },
+  },
+  {
+    id: 'heredia-two-bedroom-rentals',
+    criteria: {
+      category: 'alquiler',
+      titlePattern: APARTMENT_TITLE,
+      locationPattern: HEREDIA_LOCATION,
+      beds: 2,
+    },
+    routes: {
+      es: '/alquiler/apartamentos/heredia/2-habitaciones/',
+      en: '/en/rent/apartments/heredia/2-bedrooms/',
+    },
+    title: {
+      es: 'Apartamentos de 2 habitaciones en alquiler en Heredia | Broker Mike',
+      en: 'Two-bedroom apartments for rent in Heredia | Broker Mike',
+    },
+    description: {
+      es: 'Compare apartamentos disponibles de 2 habitaciones en alquiler en Heredia, Costa Rica, con Broker Mike.',
+      en: 'Compare available two-bedroom apartments for rent in Heredia, Costa Rica, with Broker Mike.',
+    },
+    heading: {
+      es: 'Apartamentos en alquiler en Heredia con 2 habitaciones',
+      en: 'Two-bedroom apartments for rent in Heredia',
+    },
+    countLabel: {
+      es: 'apartamentos disponibles de 2 habitaciones',
+      en: 'currently available two-bedroom apartments',
+    },
+    locationLabel: {
+      es: 'en Heredia',
+      en: 'in Heredia',
+    },
+    breadcrumbLabel: {
+      es: 'Alquileres en Heredia',
+      en: 'Heredia rentals',
+    },
+  },
+];
+
 const matchesPattern = (pattern, value) => {
   pattern.lastIndex = 0;
   const matched = pattern.test(value);
@@ -54,19 +130,23 @@ export function selectCollectionProperties(properties, criteria = {}) {
   });
 }
 
+export function getPublicCollection(collectionId) {
+  return PUBLIC_COLLECTIONS.find((collection) => collection.id === collectionId);
+}
+
+export function getPublicCollectionByPath(pathname) {
+  return PUBLIC_COLLECTIONS.find((collection) => Object.values(collection.routes).includes(pathname));
+}
+
+export function selectRegisteredCollection(properties, collectionId) {
+  const collection = getPublicCollection(collectionId);
+  return collection ? selectCollectionProperties(properties, collection.criteria) : [];
+}
+
 export function selectHerediaApartmentRentals(properties) {
-  return selectCollectionProperties(properties, {
-    category: 'alquiler',
-    titlePattern: APARTMENT_TITLE,
-    locationPattern: HEREDIA_LOCATION,
-  });
+  return selectRegisteredCollection(properties, 'heredia-apartment-rentals');
 }
 
 export function selectHerediaTwoBedroomRentals(properties) {
-  return selectCollectionProperties(properties, {
-    category: 'alquiler',
-    titlePattern: APARTMENT_TITLE,
-    locationPattern: HEREDIA_LOCATION,
-    beds: 2,
-  });
+  return selectRegisteredCollection(properties, 'heredia-two-bedroom-rentals');
 }

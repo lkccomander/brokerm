@@ -6,30 +6,27 @@ import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import Seo from '../components/Seo';
 import {
-  selectHerediaApartmentRentals,
-  selectHerediaTwoBedroomRentals,
+  getPublicCollection,
+  selectRegisteredCollection,
 } from '../utils/catalogCollections.mjs';
 
 export interface PropertyCollectionProps {
-  readonly twoBedrooms?: boolean;
+  readonly collectionId: string;
 }
 
-export default function PropertyCollection({ twoBedrooms = false }: PropertyCollectionProps) {
+export default function PropertyCollection({ collectionId }: PropertyCollectionProps) {
   const { isEnglish } = useSiteLanguage();
   const { catalogProperties, source } = usePublishedCatalog();
-  const allHerediaApartments = selectHerediaApartmentRentals(catalogProperties);
-  const properties = twoBedrooms
-    ? selectHerediaTwoBedroomRentals(catalogProperties)
-    : allHerediaApartments;
-  const path = twoBedrooms
-    ? (isEnglish ? '/en/rent/apartments/heredia/2-bedrooms/' : '/alquiler/apartamentos/heredia/2-habitaciones/')
-    : (isEnglish ? '/en/rent/apartments/heredia/' : '/alquiler/apartamentos/heredia/');
-  const title = twoBedrooms
-    ? (isEnglish ? 'Two-bedroom apartments for rent in Heredia | Broker Mike' : 'Apartamentos de 2 habitaciones en alquiler en Heredia | Broker Mike')
-    : (isEnglish ? 'Apartments for rent in Heredia | Broker Mike' : 'Apartamentos en alquiler en Heredia | Broker Mike');
-  const description = twoBedrooms
-    ? (isEnglish ? 'Compare available two-bedroom apartments for rent in Heredia, Costa Rica, with Broker Mike.' : 'Compare apartamentos disponibles de 2 habitaciones en alquiler en Heredia, Costa Rica, con Broker Mike.')
-    : (isEnglish ? 'Compare available apartments for rent in Heredia, Costa Rica, with Broker Mike.' : 'Compare apartamentos disponibles en alquiler en Heredia, Costa Rica, con Broker Mike.');
+  const collection = getPublicCollection(collectionId);
+  const language = isEnglish ? 'en' : 'es';
+  const path = collection?.routes[language] ?? (isEnglish ? '/en/catalog' : '/catalogo');
+  const properties = selectRegisteredCollection(catalogProperties, collectionId);
+  const title = collection?.title[language] ?? 'Broker Mike';
+  const description = collection?.description[language] ?? '';
+  const heading = collection?.heading[language] ?? title;
+  const countLabel = collection?.countLabel[language] ?? '';
+  const locationLabel = collection?.locationLabel[language] ?? '';
+  const breadcrumbLabel = collection?.breadcrumbLabel[language] ?? heading;
   const inventoryLoaded = source !== 'mockData';
 
   return (
@@ -43,18 +40,16 @@ export default function PropertyCollection({ twoBedrooms = false }: PropertyColl
               {isEnglish ? 'Property catalog' : 'Catálogo de propiedades'}
             </a>
             <span aria-hidden="true"> / </span>
-            <span>{isEnglish ? 'Heredia rentals' : 'Alquileres en Heredia'}</span>
+            <span>{breadcrumbLabel}</span>
           </nav>
           <h1 className="text-3xl font-extrabold text-on-surface md:text-5xl">
-            {twoBedrooms
-              ? (isEnglish ? 'Two-bedroom apartments for rent in Heredia' : 'Apartamentos en alquiler en Heredia con 2 habitaciones')
-              : (isEnglish ? 'Apartments for rent in Heredia' : 'Apartamentos en alquiler en Heredia')}
+            {heading}
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-7 text-tertiary">
             {inventoryLoaded
               ? (isEnglish
-                ? `${properties.length} currently available ${twoBedrooms ? 'two-bedroom apartments' : 'apartments'} in Heredia are listed below.`
-                : `${properties.length} ${twoBedrooms ? 'apartamentos disponibles de 2 habitaciones' : 'apartamentos disponibles'} en Heredia aparecen abajo.`)
+                ? `${properties.length} ${countLabel} ${locationLabel} are listed below.`
+                : `${properties.length} ${countLabel} ${locationLabel} aparecen abajo.`)
               : (isEnglish ? 'Loading the current published inventory…' : 'Cargando el inventario publicado actual…')}
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">

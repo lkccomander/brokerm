@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  PUBLIC_COLLECTIONS,
+  getPublicCollectionByPath,
   selectCollectionProperties,
+  selectRegisteredCollection,
   selectHerediaApartmentRentals,
   selectHerediaTwoBedroomRentals,
   selectPublicProperties,
@@ -67,4 +70,14 @@ test('two-bedroom collection uses beds exactly equal to 2', () => {
   ]);
 
   assert.deepEqual(selected.map((property) => property.id), ['prop-1']);
+});
+
+test('published collection registry keeps bilingual routes and shared selection criteria together', () => {
+  assert.equal(PUBLIC_COLLECTIONS.length, 2);
+  const twoBedrooms = getPublicCollectionByPath('/en/rent/apartments/heredia/2-bedrooms/');
+  assert.equal(twoBedrooms?.id, 'heredia-two-bedroom-rentals');
+  assert.deepEqual(
+    selectRegisteredCollection([listing(), listing({ id: 'prop-2', beds: 1 })], twoBedrooms.id).map((property) => property.id),
+    ['prop-1'],
+  );
 });

@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
-  selectHerediaApartmentRentals,
-  selectHerediaTwoBedroomRentals,
+  PUBLIC_COLLECTIONS,
+  selectRegisteredCollection,
   selectPublicProperties,
 } from '../src/utils/catalogCollections.mjs';
 const dist = path.join(process.cwd(), 'dist');
@@ -29,32 +29,16 @@ try { await read('propiedades/does-not-exist/index.html'); throw new Error('unkn
 
 const catalog = JSON.parse(await fs.readFile(path.join(process.cwd(), 'public/assets/property-catalog.json'), 'utf8'));
 const publicProperties = selectPublicProperties(catalog.catalogProperties);
-const expectedCollections = [
-  {
-    file: 'alquiler/apartamentos/heredia/index.html',
-    expected: selectHerediaApartmentRentals(publicProperties),
-    canonical: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/',
-    alternate: 'https://www.brokermikecr.com/en/rent/apartments/heredia/',
-  },
-  {
-    file: 'alquiler/apartamentos/heredia/2-habitaciones/index.html',
-    expected: selectHerediaTwoBedroomRentals(publicProperties),
-    canonical: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/2-habitaciones/',
-    alternate: 'https://www.brokermikecr.com/en/rent/apartments/heredia/2-bedrooms/',
-  },
-  {
-    file: 'en/rent/apartments/heredia/index.html',
-    expected: selectHerediaApartmentRentals(publicProperties),
-    canonical: 'https://www.brokermikecr.com/en/rent/apartments/heredia/',
-    alternate: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/',
-  },
-  {
-    file: 'en/rent/apartments/heredia/2-bedrooms/index.html',
-    expected: selectHerediaTwoBedroomRentals(publicProperties),
-    canonical: 'https://www.brokermikecr.com/en/rent/apartments/heredia/2-bedrooms/',
-    alternate: 'https://www.brokermikecr.com/alquiler/apartamentos/heredia/2-habitaciones/',
-  },
-];
+const expectedCollections = PUBLIC_COLLECTIONS.flatMap((collection) => ['es', 'en'].map((language) => {
+  const route = collection.routes[language];
+  const alternateLanguage = language === 'en' ? 'es' : 'en';
+  return {
+    file: `${route.slice(1)}index.html`,
+    expected: selectRegisteredCollection(publicProperties, collection.id),
+    canonical: `https://www.brokermikecr.com${route}`,
+    alternate: `https://www.brokermikecr.com${collection.routes[alternateLanguage]}`,
+  };
+}));
 
 for (const collection of expectedCollections) {
   const html = await read(collection.file);

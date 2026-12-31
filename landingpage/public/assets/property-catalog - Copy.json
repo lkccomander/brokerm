@@ -1,6 +1,6 @@
 {
   "source": "social-thumbnailer-drafts",
-  "generatedAt": "2026-12-31T04:06:32Z",
+  "generatedAt": "2026-12-31T17:55:52Z",
   "allProperties": [
     {
       "id": "prop-173",
@@ -2200,7 +2200,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-126",
@@ -4174,53 +4176,9 @@
           "badgeText": "FOR SALE"
         }
       },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-140",
-      "category": "venta",
-      "status": "disponible",
-      "title": "Apartamento 2 Habitaciones · 2 Baños · con Línea Blanca",
-      "location": "Torres de Heredia (Khaya Ruta 1)",
-      "price": 150000,
-      "priceLabel": "$150,000 USD",
-      "beds": 2,
-      "baths": 2,
-      "image": "https://scontent.cdninstagram.com/v/t51.71878-15/670882656_1384799513411551_1887738600767749049_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=AOewrvx3O3IQ7kNvwGVt7I-&_nc_oc=AdocUwZzttaVIo-P3BKMjvlGZotubL9oQdE6yI_kRQXq2A8gGDXDrh6uCA4GyjRh8Dg&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=_zcZrwQqmHWfsy3XzI2zrA&_nc_ss=7ba8c&oh=00_Af5GwcEloUaTeK5QgN8_QoYoC8lHGztvJzPjo4gYFG4LQA&oe=6A15175E",
-      "details": [
-        "71 m2 de apartamento",
-        "15 m2 de parqueo",
-        "Incluye línea blanca",
-        "Apartamento esquinero de 2 habitaciones, 2 baños, 2 balcones, cuarto de pilas, está ubicado en el piso 5 de la torre B, con vista al bosque, se da con linea blanca. El apartamento esta en excelentes condiciones de uso.",
-        "Además el precio incluye un parqueo que se encuentra en primer piso bajo techo.",
-        "Amenidades: Piscina, Area de BBQ, Parque para mascotas, Gimnasio, Áreas verdes, parqueos para visitas, seguridad 24/7 con recepcionista de documentos."
-      ],
-      "badge": {
-        "text": "SE VENDE",
-        "variant": "secondary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": false,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DXcewDSkbtG/",
-      "translations": {
-        "en": {
-          "title": "2-bedroom apartment, 2 bathrooms · with Línea Blanca",
-          "location": "Torres de Heredia (Khaya Ruta 1)",
-          "priceLabel": "$150,000 USD",
-          "details": [
-            "71 m² apartment",
-            "15 m² parking space",
-            "Appliances included",
-            "Corner apartment with 2 bedrooms, 2 bathrooms, 2 balconies and a laundry room, located on the 5th floor of Tower B with forest views. Includes appliances and is in excellent condition.",
-            "The price also includes a covered parking space on the ground floor.",
-            "Amenities: swimming pool, BBQ area, dog park, gym, green areas, visitor parking and 24/7 security with reception."
-          ],
-          "badgeText": "FOR SALE"
-        }
-      },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-37",
@@ -4840,7 +4798,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-53",
@@ -4872,7 +4832,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-54",
@@ -9592,7 +9554,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-126",
@@ -11566,53 +11530,9 @@
           "badgeText": "FOR SALE"
         }
       },
-      "searchLocationKey": "heredia"
-    },
-    {
-      "id": "prop-140",
-      "category": "venta",
-      "status": "disponible",
-      "title": "Apartamento 2 Habitaciones · 2 Baños · con Línea Blanca",
-      "location": "Torres de Heredia (Khaya Ruta 1)",
-      "price": 150000,
-      "priceLabel": "$150,000 USD",
-      "beds": 2,
-      "baths": 2,
-      "image": "https://scontent.cdninstagram.com/v/t51.71878-15/670882656_1384799513411551_1887738600767749049_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=AOewrvx3O3IQ7kNvwGVt7I-&_nc_oc=AdocUwZzttaVIo-P3BKMjvlGZotubL9oQdE6yI_kRQXq2A8gGDXDrh6uCA4GyjRh8Dg&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=_zcZrwQqmHWfsy3XzI2zrA&_nc_ss=7ba8c&oh=00_Af5GwcEloUaTeK5QgN8_QoYoC8lHGztvJzPjo4gYFG4LQA&oe=6A15175E",
-      "details": [
-        "71 m2 de apartamento",
-        "15 m2 de parqueo",
-        "Incluye línea blanca",
-        "Apartamento esquinero de 2 habitaciones, 2 baños, 2 balcones, cuarto de pilas, está ubicado en el piso 5 de la torre B, con vista al bosque, se da con linea blanca. El apartamento esta en excelentes condiciones de uso.",
-        "Además el precio incluye un parqueo que se encuentra en primer piso bajo techo.",
-        "Amenidades: Piscina, Area de BBQ, Parque para mascotas, Gimnasio, Áreas verdes, parqueos para visitas, seguridad 24/7 con recepcionista de documentos."
-      ],
-      "badge": {
-        "text": "SE VENDE",
-        "variant": "secondary"
-      },
-      "contactPhone": "7112 1318",
-      "inquiryEnabled": true,
-      "inquirySource": "catalogo",
-      "featured": false,
-      "sourceUrl": "https://www.instagram.com/brokermike.cr/reel/DXcewDSkbtG/",
-      "translations": {
-        "en": {
-          "title": "2-bedroom apartment, 2 bathrooms · with Línea Blanca",
-          "location": "Torres de Heredia (Khaya Ruta 1)",
-          "priceLabel": "$150,000 USD",
-          "details": [
-            "71 m² apartment",
-            "15 m² parking space",
-            "Appliances included",
-            "Corner apartment with 2 bedrooms, 2 bathrooms, 2 balconies and a laundry room, located on the 5th floor of Tower B with forest views. Includes appliances and is in excellent condition.",
-            "The price also includes a covered parking space on the ground floor.",
-            "Amenities: swimming pool, BBQ area, dog park, gym, green areas, visitor parking and 24/7 security with reception."
-          ],
-          "badgeText": "FOR SALE"
-        }
-      },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-37",
@@ -12232,7 +12152,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-53",
@@ -12264,7 +12186,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-54",

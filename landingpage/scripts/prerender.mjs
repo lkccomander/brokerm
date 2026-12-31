@@ -1,8 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
-  selectHerediaApartmentRentals,
-  selectHerediaTwoBedroomRentals,
+  PUBLIC_COLLECTIONS,
+  getPublicCollectionByPath,
+  selectRegisteredCollection,
   selectPublicProperties,
 } from '../src/utils/catalogCollections.mjs';
 import { getPropertyPriceDisplay } from '../src/utils/catalogPricing.mjs';
@@ -15,10 +16,8 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => (
 
 const catalog = JSON.parse(await fs.readFile(catalogPath, 'utf8'));
 const publicProperties = selectPublicProperties(catalog.catalogProperties);
-const herediaApartments = selectHerediaApartmentRentals(publicProperties);
-const herediaTwoBedroomApartments = selectHerediaTwoBedroomRentals(publicProperties);
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
-const publicPages = [
+const basePages = [
   ['/', 'Broker Mike | Real Estate Intelligence', 'Broker Mike real estate advisory and property opportunities in Costa Rica.', 'es'],
   ['/catalogo', 'Catálogo de propiedades | Broker Mike', 'Consulta propiedades disponibles para venta y alquiler con Broker Mike.', 'es'],
   ['/mapa-del-sitio', 'Mapa del sitio | Broker Mike', 'Navega por las páginas públicas de Broker Mike.', 'es'],
@@ -31,11 +30,12 @@ const publicPages = [
   ['/en/legal-notice', 'Legal notice | Broker Mike', 'Broker Mike legal notice.', 'en'],
   ['/en/privacy', 'Privacy | Broker Mike', 'Broker Mike privacy policy.', 'en'],
   ['/en/cookies', 'Cookies | Broker Mike', 'Broker Mike cookie policy.', 'en'],
-  ['/alquiler/apartamentos/heredia/', 'Apartamentos en alquiler en Heredia | Broker Mike', 'Compare apartamentos disponibles en alquiler en Heredia, Costa Rica, con Broker Mike.', 'es'],
-  ['/alquiler/apartamentos/heredia/2-habitaciones/', 'Apartamentos de 2 habitaciones en alquiler en Heredia | Broker Mike', 'Compare apartamentos disponibles de 2 habitaciones en alquiler en Heredia, Costa Rica, con Broker Mike.', 'es'],
-  ['/en/rent/apartments/heredia/', 'Apartments for rent in Heredia | Broker Mike', 'Compare available apartments for rent in Heredia, Costa Rica, with Broker Mike.', 'en'],
-  ['/en/rent/apartments/heredia/2-bedrooms/', 'Two-bedroom apartments for rent in Heredia | Broker Mike', 'Compare available two-bedroom apartments for rent in Heredia, Costa Rica, with Broker Mike.', 'en'],
 ];
+const collectionPages = PUBLIC_COLLECTIONS.flatMap((collection) => [
+  [collection.routes.es, collection.title.es, collection.description.es, 'es'],
+  [collection.routes.en, collection.title.en, collection.description.en, 'en'],
+]);
+const publicPages = [...basePages, ...collectionPages];
 
 const localized = (property, language) => ({
   title: language === 'en' ? property.translations?.en?.title ?? property.title : property.title,
@@ -83,20 +83,16 @@ const propertyBody = (property, language) => {
 
 const pageBody = (route, language) => route.includes('catalog') ? `<main><h1>${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</h1><p>${language === 'en' ? 'Browse published property opportunities.' : 'Consulta las propiedades publicadas.'}</p><ul>${propertyLinks(language)}</ul></main>` : `<main><h1>Broker Mike</h1><p>${language === 'en' ? 'Real estate advisory and property opportunities in Costa Rica.' : 'Asesoría inmobiliaria y oportunidades de propiedad en Costa Rica.'}</p><p><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Browse properties' : 'Ver propiedades'}</a></p></main>`;
 
-const collectionLinks = (language) => `<section><h2>${language === 'en' ? 'Apartments for rent in Heredia' : 'Apartamentos en alquiler en Heredia'}</h2><p><a href="${language === 'en' ? '/en/rent/apartments/heredia/' : '/alquiler/apartamentos/heredia/'}">${language === 'en' ? 'All Heredia apartment rentals' : 'Todos los apartamentos en alquiler en Heredia'}</a></p><p><a href="${language === 'en' ? '/en/rent/apartments/heredia/2-bedrooms/' : '/alquiler/apartamentos/heredia/2-habitaciones/'}">${language === 'en' ? 'Two-bedroom apartments in Heredia' : 'Apartamentos de 2 habitaciones en Heredia'}</a></p></section>`;
+const collectionLinks = (language) => `<section><h2>${language === 'en' ? 'Published property collections' : 'Colecciones publicadas de propiedades'}</h2>${PUBLIC_COLLECTIONS.map((collection) => `<p><a href="${collection.routes[language]}">${escapeHtml(collection.heading[language])}</a></p>`).join('')}</section>`;
 
 const collectionBody = (route, language) => {
-  const isTwoBedrooms = route.includes('/2-habitaciones/') || route.includes('/2-bedrooms/');
-  const properties = isTwoBedrooms ? herediaTwoBedroomApartments : herediaApartments;
+  const collection = getPublicCollectionByPath(route);
+  const properties = selectRegisteredCollection(publicProperties, collection?.id);
   const countText = language === 'en'
-    ? `${properties.length} currently available ${isTwoBedrooms ? 'two-bedroom apartments' : 'apartments'} in Heredia.`
-    : `${properties.length} ${isTwoBedrooms ? 'apartamentos disponibles de 2 habitaciones' : 'apartamentos disponibles'} en Heredia.`;
-  const title = language === 'en'
-    ? (isTwoBedrooms ? 'Two-bedroom apartments for rent in Heredia' : 'Apartments for rent in Heredia')
-    : (isTwoBedrooms ? 'Apartamentos en alquiler en Heredia con 2 habitaciones' : 'Apartamentos en alquiler en Heredia');
-  const alternate = isTwoBedrooms
-    ? (language === 'en' ? '/alquiler/apartamentos/heredia/2-habitaciones/' : '/en/rent/apartments/heredia/2-bedrooms/')
-    : (language === 'en' ? '/alquiler/apartamentos/heredia/' : '/en/rent/apartments/heredia/');
+    ? `${properties.length} ${collection.countLabel.en} ${collection.locationLabel.en}.`
+    : `${properties.length} ${collection.countLabel.es} ${collection.locationLabel.es}.`;
+  const title = collection.heading[language];
+  const alternate = collection.routes[language === 'en' ? 'es' : 'en'];
   const cards = properties.map((property) => {
     const item = localized(property, language);
     const propertyPath = language === 'en' ? `/en/properties/${property.id}/` : `/propiedades/${property.id}/`;
@@ -105,10 +101,8 @@ const collectionBody = (route, language) => {
     const facts = [beds, baths].filter(Boolean).join(' · ');
     return `<li><article><h2><a href="${propertyPath}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.location)}</p>${facts ? `<p>${escapeHtml(facts)}</p>` : ''}<p>${escapeHtml(item.price ?? (language === 'en' ? 'Price on request' : 'Consultar precio'))}</p></article></li>`;
   }).join('');
-  const crossLinkLabel = language === 'en'
-    ? (isTwoBedrooms ? 'View all Heredia apartment rentals' : 'View two-bedroom apartments')
-    : (isTwoBedrooms ? 'Ver todos los apartamentos en alquiler en Heredia' : 'Ver apartamentos de 2 habitaciones');
-  return `<main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${language === 'en' ? 'Heredia rentals' : 'Alquileres en Heredia'}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(countText)}</p><p><a href="${alternate}">${crossLinkLabel}</a></p><ul>${cards}</ul>${collectionLinks(language)}</main>`;
+  const crossLinkLabel = language === 'en' ? 'View the other published collection' : 'Ver la otra colección publicada';
+  return `<main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(collection.breadcrumbLabel[language])}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(countText)}</p><p><a href="${alternate}">${crossLinkLabel}</a></p><ul>${cards}</ul>${collectionLinks(language)}</main>`;
 };
 
 const localizedPairs = [

@@ -1,6 +1,6 @@
 {
   "source": "social-thumbnailer-drafts",
-  "generatedAt": "2026-12-31T04:14:42Z",
+  "generatedAt": "2026-12-31T17:55:52Z",
   "allProperties": [
     {
       "id": "prop-173",
@@ -2200,7 +2200,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-126",
@@ -4174,7 +4176,9 @@
           "badgeText": "FOR SALE"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-37",
@@ -4794,7 +4798,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-53",
@@ -4826,7 +4832,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-54",
@@ -9546,7 +9554,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-126",
@@ -11520,7 +11530,9 @@
           "badgeText": "FOR SALE"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-37",
@@ -12140,7 +12152,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-53",
@@ -12172,7 +12186,9 @@
           "badgeText": "FOR RENT"
         }
       },
-      "searchLocationKey": "heredia"
+      "searchLocationKey": "san-jose",
+      "verified": false,
+      "verifiedAt": null
     },
     {
       "id": "prop-54",
