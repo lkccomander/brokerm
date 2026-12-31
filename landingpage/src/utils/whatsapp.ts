@@ -6,6 +6,7 @@ export interface WhatsAppClickContext {
   readonly pagePath: string;
   readonly propertyId?: string;
   readonly propertyTitle?: string;
+  readonly propertySourceUrl?: string;
 }
 
 const DEFAULT_WHATSAPP_PHONE = '50671121318';
@@ -23,13 +24,15 @@ export function buildWhatsAppLeadMessage(context: WhatsAppClickContext) {
     const propertyLine = context.propertyId
       ? ` Property: ${context.propertyId}${context.propertyTitle ? ` (${context.propertyTitle})` : ''}.`
       : '';
-    return `Hi Mike, I'm coming from the Broker Mike website and I would like more information.${propertyLine} Page: ${context.pagePath}. Source: site.`;
+    const instagramLine = context.propertySourceUrl ? ` Instagram: ${context.propertySourceUrl}.` : '';
+    return `Hi Mike, I'm coming from the Broker Mike website and I would like more information.${propertyLine}${instagramLine} Page: ${context.pagePath}. Source: site.`;
   }
 
   const propertyLine = context.propertyId
     ? ` Propiedad: ${context.propertyId}${context.propertyTitle ? ` (${context.propertyTitle})` : ''}.`
     : '';
-  return `Hola Mike, vengo del sitio web de Broker Mike y me gustaría recibir más información.${propertyLine} Página: ${context.pagePath}. Origen: sitio-web.`;
+  const instagramLine = context.propertySourceUrl ? ` Instagram: ${context.propertySourceUrl}.` : '';
+  return `Hola Mike, vengo del sitio web de Broker Mike y me gustaría recibir más información.${propertyLine}${instagramLine} Página: ${context.pagePath}. Origen: sitio-web.`;
 }
 
 export function buildWhatsAppUrl(context: WhatsAppClickContext, phone?: string) {

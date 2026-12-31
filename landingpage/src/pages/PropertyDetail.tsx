@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import TopNavBar from '../components/TopNavBar';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
@@ -8,20 +8,67 @@ import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
 import { inferSearchLocationLabel, isCatalogCategoryFilter } from '../utils/catalogSearch';
+import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
 
 export default function PropertyDetail() {
   const { propertyId } = useParams<{ propertyId: string }>();
   const { catalogProperties } = usePublishedCatalog();
   const { isEnglish, localizePath } = useSiteLanguage();
+  const routeLocation = useLocation();
   const property = catalogProperties.find((item) => item.id === propertyId);
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
+  const [showReelModal, setShowReelModal] = useState(false);
+  const [failedImageSrc, setFailedImageSrc] = useState('');
   const contactFormRef = useRef<HTMLDivElement | null>(null);
+  const propertyEmbedUrl = property?.embedUrl;
+  const propertySourceUrl = property?.sourceUrl;
+  const reelEmbedUrl = useMemo(() => {
+    if (propertyEmbedUrl) {
+      return propertyEmbedUrl;
+    }
+
+    if (!propertySourceUrl) {
+      return '';
+    }
+
+    try {
+      const parsed = new URL(propertySourceUrl);
+      if (!parsed.hostname.includes('instagram.com')) {
+        return '';
+      }
+
+      const parts = parsed.pathname.split('/').filter(Boolean);
+      const mediaIndex = parts.findIndex((part) => ['reel', 'p'].includes(part));
+      if (mediaIndex === -1 || parts.length <= mediaIndex + 1) {
+        return '';
+      }
+
+      return `https://www.instagram.com/${parts[mediaIndex]}/${parts[mediaIndex + 1]}/embed/captioned/`;
+    } catch {
+      return '';
+    }
+  }, [propertyEmbedUrl, propertySourceUrl]);
 
   useEffect(() => {
     if (isContactFormOpen) {
       contactFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [isContactFormOpen]);
+
+  useEffect(() => {
+    if (!showReelModal) {
+      return undefined;
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowReelModal(false);
+      }
+    };
+
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [showReelModal]);
 
   if (!property) {
     return (
@@ -35,6 +82,34 @@ export default function PropertyDetail() {
   const price = getPropertyPriceDisplay(property, isEnglish);
   const path = isEnglish ? `/en/properties/${property.id}` : `/propiedades/${property.id}`;
   const description = `${title} — ${location}. ${price ?? (isEnglish ? 'Price on request' : 'Precio por consultar')}.`;
+  const whatsappContext = {
+    locale: isEnglish ? 'en' as const : 'es' as const,
+    placement: 'property_reel_modal',
+    pagePath: `${routeLocation.pathname}${routeLocation.search}${routeLocation.hash}`,
+    propertyId: property.id,
+    propertyTitle: title,
+    propertySourceUrl: property.sourceUrl,
+  };
+  const whatsappUrl = buildWhatsAppUrl(whatsappContext, property.contactPhone);
+  const imageFailed = failedImageSrc === property.image;
+  const propertyImage = imageFailed ? (
+    <div className="flex min-h-[360px] h-full w-full flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-surface-container via-surface-container-high to-surface-container px-6 text-center text-on-surface">
+      <span className="material-symbols-outlined text-5xl text-primary/80">image_not_supported</span>
+      <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-primary">
+        {isEnglish ? 'Image unavailable' : 'Imagen no disponible'}
+      </p>
+      <p className="mt-2 max-w-xs text-sm text-tertiary">
+        {isEnglish ? 'This listing image could not be loaded.' : 'No se pudo cargar la imagen de esta propiedad.'}
+      </p>
+    </div>
+  ) : (
+    <img
+      className="h-full max-h-[620px] min-h-[360px] w-full rounded-2xl object-cover"
+      src={property.image}
+      alt={title}
+      onError={() => setFailedImageSrc(property.image)}
+    />
+  );
   const status = property.status === 'rentada' ? (isEnglish ? 'Rented' : 'Rentada') : property.status === 'vendida' ? (isEnglish ? 'Sold' : 'Vendida') : (isEnglish ? 'Available' : 'Disponible');
   const collectionParams = new URLSearchParams();
   const categoryFilter = property.category ?? 'todas';
@@ -82,7 +157,30 @@ export default function PropertyDetail() {
           </div>
           <article className="mt-6 grid gap-10 rounded-3xl bg-surface-container-lowest p-6 shadow-xl md:grid-cols-2 md:p-10">
             <div>
-              <img className="h-full max-h-[620px] w-full rounded-2xl object-cover" src={property.image} alt={title} />
+              {reelEmbedUrl ? (
+                <button
+                  type="button"
+                  className="group relative block min-h-[360px] w-full overflow-hidden rounded-2xl border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+                  onClick={() => setShowReelModal(true)}
+                  aria-label={isEnglish ? `Play reel for ${title}` : `Ver reel de ${title}`}
+                >
+                  {propertyImage}
+                  <span className="absolute inset-x-0 bottom-5 mx-auto inline-flex w-fit items-center gap-2 rounded-full bg-black/65 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition group-hover:bg-black/80">
+                    <span className="material-symbols-outlined text-base">play_arrow</span>
+                    {isEnglish ? 'Play reel' : 'Ver reel'}
+                  </span>
+                </button>
+              ) : propertyImage}
+              {propertySourceUrl && (
+                <a
+                  className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline"
+                  href={propertySourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {isEnglish ? 'View original Instagram post' : 'Ver publicación original en Instagram'}
+                </a>
+              )}
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
@@ -121,6 +219,93 @@ export default function PropertyDetail() {
           )}
         </div>
       </main>
+      {showReelModal && reelEmbedUrl && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-4 py-8 backdrop-blur-sm"
+          role="presentation"
+          onMouseDown={() => setShowReelModal(false)}
+        >
+          <div
+            className="relative max-h-[calc(100vh-4rem)] w-full max-w-3xl overflow-y-auto rounded-3xl bg-surface-container shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label={isEnglish ? `${title} Instagram Reel` : `Reel de Instagram de ${title}`}
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-surface-container px-5 py-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-tertiary">
+                  {isEnglish ? 'Instagram Reel' : 'Reel de Instagram'}
+                </p>
+                <h2 className="mt-1 text-lg font-bold text-on-surface">{title}</h2>
+              </div>
+              <button
+                type="button"
+                className="rounded-full bg-surface-container-high px-3 py-2 text-xs font-bold uppercase tracking-wide text-on-surface transition hover:brightness-110"
+                onClick={() => setShowReelModal(false)}
+              >
+                {isEnglish ? 'Close' : 'Cerrar'}
+              </button>
+            </div>
+            <div className="aspect-[4/5] max-h-[calc(100vh-12rem)] w-full bg-black">
+              <iframe
+                className="h-full w-full"
+                src={reelEmbedUrl}
+                title={`${title} reel`}
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                frameBorder="0"
+                scrolling="no"
+              />
+            </div>
+            {(property.contactPhone || property.inquiryEnabled) && (
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-container px-5 py-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  {property.contactPhone ? (
+                    <a
+                      className="inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 hover:text-emerald-800"
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={isEnglish ? `Contact ${title} on WhatsApp` : `Contactar por WhatsApp sobre ${title}`}
+                      onClick={() => trackWhatsAppClick(whatsappContext)}
+                    >
+                      <span className="material-symbols-outlined text-base">call</span>
+                      {property.contactPhone}
+                    </a>
+                  ) : (
+                    <div />
+                  )}
+                  {property.sourceUrl && (
+                    <a
+                      className="inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-semibold text-primary transition hover:bg-primary/5 hover:underline"
+                      href={property.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span className="material-symbols-outlined text-base">open_in_new</span>
+                      {isEnglish ? 'Instagram post' : 'Publicación en Instagram'}
+                    </a>
+                  )}
+                </div>
+                {property.inquiryEnabled && (
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wide text-on-primary shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
+                    onClick={() => {
+                      setShowReelModal(false);
+                      setIsContactFormOpen(true);
+                    }}
+                  >
+                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    {isEnglish ? 'I am interested' : 'Me interesa'}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       <Footer />
     </>
   );

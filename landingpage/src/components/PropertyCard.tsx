@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Property } from '../types';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
+import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
 import ContactForm from './ContactForm';
 
 export interface PropertyCardProps {
@@ -19,9 +20,19 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   const [failedImageSrc, setFailedImageSrc] = useState('');
   const contactFormRef = useRef<HTMLDivElement | null>(null);
   const { isEnglish, localizePath } = useSiteLanguage();
+  const location = useLocation();
   const localizedTitle = isEnglish ? property.translations?.en?.title ?? property.title : property.title;
   const localizedLocation = isEnglish ? property.translations?.en?.location ?? property.location : property.location;
   const localizedDetails = isEnglish ? property.translations?.en?.details ?? property.details : property.details;
+  const whatsappContext = {
+    locale: isEnglish ? 'en' as const : 'es' as const,
+    placement: 'property_reel_modal',
+    pagePath: `${location.pathname}${location.search}${location.hash}`,
+    propertyId: property.id,
+    propertyTitle: localizedTitle,
+    propertySourceUrl: property.sourceUrl,
+  };
+  const whatsappUrl = buildWhatsAppUrl(whatsappContext, property.contactPhone);
 
   useEffect(() => {
     if (showContactForm) {
@@ -129,7 +140,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
       )}
       {showReelModal && reelEmbedUrl && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-4 py-8 backdrop-blur-sm">
-          <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-surface-container shadow-2xl">
+          <div className="relative max-h-[calc(100vh-4rem)] w-full max-w-3xl overflow-y-auto rounded-3xl bg-surface-container shadow-2xl">
             <div className="flex items-center justify-between border-b border-surface-container px-5 py-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-tertiary">
@@ -145,7 +156,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
                 {isEnglish ? 'Close' : 'Cerrar'}
               </button>
             </div>
-            <div className="aspect-[4/5] w-full bg-black">
+            <div className="aspect-[4/5] max-h-[calc(100vh-12rem)] w-full bg-black">
               <iframe
                 className="h-full w-full"
                 src={reelEmbedUrl}
@@ -158,14 +169,34 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             </div>
             {(property.contactPhone || property.inquiryEnabled) && (
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-container px-5 py-4">
-                {property.contactPhone ? (
-                  <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                    <span className="material-symbols-outlined text-base">call</span>
-                    {property.contactPhone}
-                  </div>
-                ) : (
-                  <div />
-                )}
+                <div className="flex flex-wrap items-center gap-3">
+                  {property.contactPhone ? (
+                    <a
+                      className="inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 hover:text-emerald-800"
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={isEnglish ? `Contact ${localizedTitle} on WhatsApp` : `Contactar por WhatsApp sobre ${localizedTitle}`}
+                      onClick={() => trackWhatsAppClick(whatsappContext)}
+                    >
+                      <span className="material-symbols-outlined text-base">call</span>
+                      {property.contactPhone}
+                    </a>
+                  ) : (
+                    <div />
+                  )}
+                  {property.sourceUrl && (
+                    <a
+                      className="inline-flex items-center gap-2 rounded-xl px-2 py-2 text-sm font-semibold text-primary transition hover:bg-primary/5 hover:underline"
+                      href={property.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span className="material-symbols-outlined text-base">open_in_new</span>
+                      {isEnglish ? 'Instagram post' : 'Publicación en Instagram'}
+                    </a>
+                  )}
+                </div>
                 {property.inquiryEnabled && (
                   <button
                     type="button"
