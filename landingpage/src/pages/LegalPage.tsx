@@ -68,9 +68,17 @@ const legalContent = {
           ],
         },
         {
+          title: 'Analítica del sitio',
+          body: [
+            'Usamos Google Analytics 4 para medir visitas y algunas interacciones. Los eventos configurados para Analytics incluyen el idioma y, cuando corresponde, un identificador público de propiedad.',
+            'No añadimos nombres, correos, teléfonos ni el contenido de mensajes a los eventos de Google Analytics ni a la URL de página que enviamos.',
+            '[PENDIENTE DE VALIDACIÓN LEGAL: responsable del tratamiento, base jurídica y consentimiento aplicable, plazo de conservación, transferencias internacionales y canal de contacto para ejercer derechos.]',
+          ],
+        },
+        {
           title: 'Terceros y procesamiento',
           body: [
-            'El sitio puede apoyarse en proveedores externos para formularios o correo, por ejemplo servicios de envío como FormSubmit.',
+            'El sitio puede apoyarse en proveedores externos para formularios, correo y analítica, incluido Google Analytics 4.',
             'No vendemos la información personal de los usuarios a terceros.',
           ],
         },
@@ -99,6 +107,8 @@ const legalContent = {
           body: [
             'Para funcionamiento técnico del sitio y navegación entre páginas.',
             'Para recordar ciertas preferencias de idioma o comportamiento del usuario cuando aplique.',
+            'Google Analytics 4 puede usar cookies o identificadores similares para medir visitas e interacciones.',
+            '[PENDIENTE DE VALIDACIÓN LEGAL: categorías de cookies, duración, consentimiento previo y mecanismo de rechazo aplicable.]',
             'Para integraciones de terceros o elementos incrustados que puedan necesitar almacenamiento temporal en el navegador.',
           ],
         },
@@ -171,9 +181,17 @@ const legalContent = {
           ],
         },
         {
+          title: 'Site analytics',
+          body: [
+            'We use Google Analytics 4 to measure visits and selected interactions. Configured Analytics events include the language and, when applicable, a public property identifier.',
+            'We do not add names, email addresses, phone numbers or message content to Google Analytics events or to the page URL sent to Analytics.',
+            '[PENDING LEGAL REVIEW: data controller, applicable legal basis and consent, retention period, international transfers, and contact channel for rights requests.]',
+          ],
+        },
+        {
           title: 'Third parties and processing',
           body: [
-            'The site may rely on third-party providers for forms or email delivery, including services such as FormSubmit.',
+            'The site may rely on third-party providers for forms, email and analytics, including Google Analytics 4.',
             'We do not sell personal data to third parties.',
           ],
         },
@@ -202,6 +220,8 @@ const legalContent = {
           body: [
             'For technical site functionality and page-to-page navigation.',
             'To remember language or behavior preferences when applicable.',
+            'Google Analytics 4 may use cookies or similar identifiers to measure visits and interactions.',
+            '[PENDING LEGAL REVIEW: cookie categories, duration, prior consent and applicable opt-out mechanism.]',
             'For third-party integrations or embedded elements that may require temporary browser storage.',
           ],
         },

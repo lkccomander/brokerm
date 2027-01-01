@@ -125,10 +125,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '', initia
       form.reset();
       setPhoneNumber('');
       setRequiresFinancing(false);
-      trackEvent('property_inquiry_submitted', {
+      trackEvent('generate_lead', {
         property_id: selectedProperty?.id,
-        locale: isEnglish ? 'en' : 'es',
-        channel: ['landing', 'catalogo', 'detalle'].includes(inquirySource) ? inquirySource : 'site',
+        language: isEnglish ? 'en' : 'es',
       });
       setStatus({
         type: 'success',

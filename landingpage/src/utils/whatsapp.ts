@@ -42,12 +42,8 @@ export function buildWhatsAppUrl(context: WhatsAppClickContext, phone?: string) 
 }
 
 export function trackWhatsAppClick(context: WhatsAppClickContext) {
-  trackEvent('whatsapp_click', {
-    source: 'site',
-    placement: context.placement,
-    page_path: context.pagePath,
+  trackEvent('contact_whatsapp', {
     property_id: context.propertyId,
-    property_title: context.propertyTitle,
-    locale: context.locale,
+    language: context.locale,
   });
 }

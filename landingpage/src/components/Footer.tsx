@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 
 export interface FooterProps {
   readonly className?: string;
@@ -11,10 +12,17 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
   const location = useLocation();
   const locale = isEnglish ? 'en' : 'es';
   const pagePath = `${location.pathname}${location.search}${location.hash}`;
+  const routePropertyId = location.pathname.match(/\/(prop-[a-z0-9-]+)\/?$/i)?.[1];
+  const queryPropertyId = new URLSearchParams(location.search).get('propiedad') ?? undefined;
+  const candidatePropertyId = routePropertyId ?? queryPropertyId;
+  const propertyId = candidatePropertyId && /^prop-[a-z0-9-]+$/i.test(candidatePropertyId)
+    ? candidatePropertyId
+    : undefined;
   const whatsappUrl = buildWhatsAppUrl({
     locale,
     placement: 'footer',
     pagePath,
+    propertyId,
   });
 
   const handleShare = async () => {
@@ -72,6 +80,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
             title={isEnglish ? 'Contact by email' : 'Contactar por correo'}
             className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-slate-500 hover:text-primary transition-colors cursor-pointer"
             href="mailto:mike@brokermikecr.com"
+            onClick={() => trackEvent('contact_email', { property_id: propertyId, language: locale })}
           >
             <span className="material-symbols-outlined text-sm">mail</span>
           </a>
@@ -87,6 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
                 locale,
                 placement: 'footer',
                 pagePath,
+                propertyId,
               });
             }}
           >
