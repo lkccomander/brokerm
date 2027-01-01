@@ -5,6 +5,42 @@ const normalizeLocationKey = (value) => String(value ?? '').trim().toLowerCase()
 
 export const PUBLIC_COLLECTIONS = [
   {
+    id: 'heredia-house-sales',
+    criteria: {
+      category: 'venta',
+      titlePattern: /\bcasas?\b/iu,
+      locationPattern: HEREDIA_LOCATION,
+    },
+    routes: {
+      es: '/venta/casas/heredia/',
+      en: '/en/buy/houses/heredia/',
+    },
+    title: {
+      es: 'Casas en venta en Heredia | Broker Mike',
+      en: 'Houses for sale in Heredia | Broker Mike',
+    },
+    description: {
+      es: 'Explore casas disponibles en venta en Heredia, Costa Rica, con Broker Mike.',
+      en: 'Explore available houses for sale in Heredia, Costa Rica, with Broker Mike.',
+    },
+    heading: {
+      es: 'Casas en venta en Heredia',
+      en: 'Houses for sale in Heredia',
+    },
+    countLabel: {
+      es: 'casas disponibles en venta',
+      en: 'houses currently available for sale',
+    },
+    locationLabel: {
+      es: 'en Heredia',
+      en: 'in Heredia',
+    },
+    breadcrumbLabel: {
+      es: 'Casas en venta en Heredia',
+      en: 'Heredia homes for sale',
+    },
+  },
+  {
     id: 'heredia-apartment-rentals',
     criteria: {
       category: 'alquiler',
