@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import { PUBLIC_COLLECTIONS } from '../utils/catalogCollections.mjs';
 
 export type SiteLanguage = 'es' | 'en';
 
@@ -17,26 +18,19 @@ export function useSiteLanguage() {
         return `/${location.search}${location.hash}`.replace(/\/(?=[?#])/, '/');
       }
 
-      const spanishPath =
-        normalizedPath === '/en/catalog'
-          ? '/catalogo'
-          : normalizedPath === '/en/site-map'
-            ? '/mapa-del-sitio'
-            : normalizedPath === '/en/legal-notice'
-              ? '/aviso-legal'
-              : normalizedPath === '/en/privacy'
-                ? '/privacidad'
-                : normalizedPath === '/en/cookies'
-                  ? '/cookies'
-                  : normalizedPath === '/en/properties'
-                    ? '/propiedades/'
-                  : normalizedPath === '/en/rent/apartments/heredia'
-                    ? '/alquiler/apartamentos/heredia/'
-                    : normalizedPath === '/en/rent/apartments/heredia/2-bedrooms'
-                      ? '/alquiler/apartamentos/heredia/2-habitaciones/'
-                      : normalizedPath.startsWith('/en/properties/')
-                        ? `${normalizedPath.replace(/^\/en\/properties\//, '/propiedades/')}/`
-                        : normalizedPath.replace(/^\/en/, '') || '/';
+      const registeredCollection = PUBLIC_COLLECTIONS.find((collection) => collection.routes.en.replace(/\/+$/, '') === normalizedPath);
+      const spanishPath = registeredCollection?.routes.es
+        ?? ({
+          '/en/catalog': '/catalogo',
+          '/en/site-map': '/mapa-del-sitio',
+          '/en/legal-notice': '/aviso-legal',
+          '/en/privacy': '/privacidad',
+          '/en/cookies': '/cookies',
+          '/en/properties': '/propiedades/',
+        }[normalizedPath]
+          ?? (normalizedPath.startsWith('/en/properties/')
+            ? `${normalizedPath.replace(/^\/en\/properties\//, '/propiedades/')}/`
+            : normalizedPath.replace(/^\/en/, '') || '/'));
 
       return `${spanishPath}${location.search}${location.hash}`;
     }
@@ -45,26 +39,19 @@ export function useSiteLanguage() {
       return `/en${location.search}${location.hash}`;
     }
 
-    const englishPath =
-      normalizedPath === '/catalogo'
-        ? '/en/catalog'
-        : normalizedPath === '/mapa-del-sitio'
-          ? '/en/site-map'
-          : normalizedPath === '/aviso-legal'
-            ? '/en/legal-notice'
-            : normalizedPath === '/privacidad'
-              ? '/en/privacy'
-              : normalizedPath === '/cookies'
-                ? '/en/cookies'
-            : normalizedPath === '/propiedades'
-              ? '/en/properties/'
-                : normalizedPath === '/alquiler/apartamentos/heredia'
-                  ? '/en/rent/apartments/heredia/'
-                  : normalizedPath === '/alquiler/apartamentos/heredia/2-habitaciones'
-                    ? '/en/rent/apartments/heredia/2-bedrooms/'
-                    : normalizedPath.startsWith('/propiedades/')
-                      ? `${normalizedPath.replace(/^\/propiedades\//, '/en/properties/')}/`
-                      : `/en${normalizedPath}`;
+    const registeredCollection = PUBLIC_COLLECTIONS.find((collection) => collection.routes.es.replace(/\/+$/, '') === normalizedPath);
+    const englishPath = registeredCollection?.routes.en
+      ?? ({
+        '/catalogo': '/en/catalog',
+        '/mapa-del-sitio': '/en/site-map',
+        '/aviso-legal': '/en/legal-notice',
+        '/privacidad': '/en/privacy',
+        '/cookies': '/en/cookies',
+        '/propiedades': '/en/properties/',
+      }[normalizedPath]
+        ?? (normalizedPath.startsWith('/propiedades/')
+          ? `${normalizedPath.replace(/^\/propiedades\//, '/en/properties/')}/`
+          : `/en${normalizedPath}`));
 
     return `${englishPath}${location.search}${location.hash}`;
   };

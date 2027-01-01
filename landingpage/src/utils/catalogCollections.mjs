@@ -41,6 +41,42 @@ export const PUBLIC_COLLECTIONS = [
     },
   },
   {
+    id: 'san-jose-apartment-rentals',
+    criteria: {
+      category: 'alquiler',
+      locationKey: 'san-jose',
+      titlePattern: APARTMENT_TITLE,
+    },
+    routes: {
+      es: '/alquiler/apartamentos/san-jose/',
+      en: '/en/rent/apartments/san-jose/',
+    },
+    title: {
+      es: 'Apartamentos en alquiler en San José | Broker Mike',
+      en: 'Apartments for rent in San Jose | Broker Mike',
+    },
+    description: {
+      es: 'Compare apartamentos disponibles en alquiler agrupados en San José, Costa Rica, con Broker Mike.',
+      en: 'Compare available apartments for rent grouped in San Jose, Costa Rica, with Broker Mike.',
+    },
+    heading: {
+      es: 'Apartamentos en alquiler en San José',
+      en: 'Apartments for rent in San Jose',
+    },
+    countLabel: {
+      es: 'apartamentos disponibles',
+      en: 'currently available apartments',
+    },
+    locationLabel: {
+      es: 'agrupados en San José',
+      en: 'grouped in San Jose',
+    },
+    breadcrumbLabel: {
+      es: 'Alquileres en San José',
+      en: 'San Jose rentals',
+    },
+  },
+  {
     id: 'heredia-two-bedroom-rentals',
     criteria: {
       category: 'alquiler',
@@ -138,6 +174,12 @@ export function getPublicCollection(collectionId) {
 
 export function getPublicCollectionByPath(pathname) {
   return PUBLIC_COLLECTIONS.find((collection) => Object.values(collection.routes).includes(pathname));
+}
+
+export function getBestPublicCollectionForProperty(property) {
+  return PUBLIC_COLLECTIONS
+    .filter((collection) => selectCollectionProperties([property], collection.criteria).some((item) => item.id === property?.id))
+    .sort((left, right) => Object.keys(right.criteria).length - Object.keys(left.criteria).length)[0];
 }
 
 export function selectRegisteredCollection(properties, collectionId) {

@@ -28,11 +28,13 @@ if (detailJsonLd['@context'] !== 'https://schema.org' || breadcrumbData?.itemLis
 if (!detail.includes('hreflang="en"') || !detail.includes('https://www.brokermikecr.com/en/properties/prop-158/')) throw new Error('detail page is missing its English alternate URL');
 if (!detail.includes('href="/catalogo?tipo=venta&ubicacion=alajuela"')) throw new Error('property detail page is missing its global category/location collection link');
 const herediaDetail = await read('propiedades/prop-173/index.html');
-if (!herediaDetail.includes('href="/catalogo?tipo=alquiler&ubicacion=heredia"')) throw new Error('Heredia detail page is missing its global collection link');
+if (!herediaDetail.includes('href="/alquiler/apartamentos/heredia/"')) throw new Error('Heredia detail page is missing its registered collection link');
 const herediaEnglishDetail = await read('en/properties/prop-173/index.html');
-if (!herediaEnglishDetail.includes('href="/en/catalog?tipo=alquiler&ubicacion=heredia"')) throw new Error('English detail page is missing its global collection link');
-const unverifiedPriceDetail = await read('propiedades/prop-1/index.html');
-if (unverifiedPriceDetail.includes('500 000 / mes') || !unverifiedPriceDetail.includes('Consultar precio / mes')) throw new Error('unverified currency was displayed as a numeric property price');
+if (!herediaEnglishDetail.includes('href="/en/rent/apartments/heredia/"')) throw new Error('English Heredia detail page is missing its registered collection link');
+const twoBedroomDetail = await read('propiedades/prop-19/index.html');
+if (!twoBedroomDetail.includes('href="/alquiler/apartamentos/heredia/2-habitaciones/"')) throw new Error('Two-bedroom detail page is missing its most specific registered collection link');
+const crcPriceDetail = await read('propiedades/prop-1/index.html');
+if (!crcPriceDetail.includes('₡500 000 / mes') || crcPriceDetail.includes('Consultar precio / mes')) throw new Error('explicit CRC price was not preserved in the prerendered property page');
 try { await read('propiedades/does-not-exist/index.html'); throw new Error('unknown property was generated'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 
 const catalog = JSON.parse(await fs.readFile(path.join(process.cwd(), 'public/assets/property-catalog.json'), 'utf8'));

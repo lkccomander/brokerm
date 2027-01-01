@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
   PUBLIC_COLLECTIONS,
+  getBestPublicCollectionForProperty,
   getPublicCollectionByPath,
   selectRegisteredCollection,
   selectPublicProperties,
@@ -61,9 +62,14 @@ const propertyBody = (property, language) => {
   if (searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar') {
     collectionParams.set('ubicacion', searchLocationKey);
   }
-  const collectionPath = `${language === 'en' ? '/en/catalog' : '/catalogo'}${collectionParams.toString() ? `?${collectionParams.toString()}` : ''}`;
+  const registeredCollection = getBestPublicCollectionForProperty(property);
+  const collectionPath = registeredCollection
+    ? registeredCollection.routes[language]
+    : `${language === 'en' ? '/en/catalog' : '/catalogo'}${collectionParams.toString() ? `?${collectionParams.toString()}` : ''}`;
   const locationLabel = property.location || (language === 'en' ? 'the catalog' : 'el catálogo');
-  const collectionLabel = searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar'
+  const collectionLabel = registeredCollection
+    ? (language === 'en' ? `View more options: ${registeredCollection.heading.en}` : `Ver más opciones: ${registeredCollection.heading.es}`)
+    : searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar'
     ? (language === 'en' ? `View more properties in ${locationLabel}` : `Ver más propiedades en ${locationLabel}`)
     : (language === 'en' ? 'View more properties in the catalog' : 'Ver más propiedades en el catálogo');
   const status = property.status === 'rentada' ? (language === 'en' ? 'Rented' : 'Rentada') : property.status === 'vendida' ? (language === 'en' ? 'Sold' : 'Vendida') : (language === 'en' ? 'Available' : 'Disponible');
@@ -125,10 +131,7 @@ const collectionBody = (route, language) => {
   return `<script type="application/ld+json" data-seo-jsonld="true">${serializedJsonLd}</script><main><nav aria-label="Breadcrumb"><a href="${language === 'en' ? '/en/catalog' : '/catalogo'}">${language === 'en' ? 'Property catalog' : 'Catálogo de propiedades'}</a> / ${escapeHtml(collection.breadcrumbLabel[language])}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(countText)}</p><p><a href="${alternate}">${crossLinkLabel}</a></p><ul>${cards}</ul>${collectionLinks(language)}</main>`;
 };
 
-const localizedPairs = [
-  ['/alquiler/apartamentos/heredia/', '/en/rent/apartments/heredia/'],
-  ['/alquiler/apartamentos/heredia/2-habitaciones/', '/en/rent/apartments/heredia/2-bedrooms/'],
-];
+const localizedPairs = PUBLIC_COLLECTIONS.map((collection) => [collection.routes.es, collection.routes.en]);
 
 const render = (route, title, description, language, body) => {
   const staticPair = localizedPairs.find((paths) => paths.includes(route));

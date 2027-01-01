@@ -81,11 +81,25 @@ test('two-bedroom collection uses beds exactly equal to 2', () => {
 });
 
 test('published collection registry keeps bilingual routes and shared selection criteria together', () => {
-  assert.equal(PUBLIC_COLLECTIONS.length, 2);
+  assert.equal(PUBLIC_COLLECTIONS.length, 3);
   const twoBedrooms = getPublicCollectionByPath('/en/rent/apartments/heredia/2-bedrooms/');
   assert.equal(twoBedrooms?.id, 'heredia-two-bedroom-rentals');
   assert.deepEqual(
     selectRegisteredCollection([listing(), listing({ id: 'prop-2', beds: 1 })], twoBedrooms.id).map((property) => property.id),
     ['prop-1'],
+  );
+});
+
+test('San Jose apartment rentals use the confirmed broad location key', () => {
+  const sanJose = getPublicCollectionByPath('/alquiler/apartamentos/san-jose/');
+  assert.equal(sanJose?.id, 'san-jose-apartment-rentals');
+  assert.deepEqual(
+    selectRegisteredCollection([
+      listing({ id: 'prop-1', location: 'Torres de la Colina, Escazú, San José', searchLocationKey: 'san-jose' }),
+      listing({ id: 'prop-2', location: 'San Juan de Dios, Desamparados, San José', searchLocationKey: 'san-jose' }),
+      listing({ id: 'prop-3', location: 'Torres de Heredia, Heredia', searchLocationKey: 'heredia' }),
+      listing({ id: 'prop-4', title: 'Casa en San José', searchLocationKey: 'san-jose' }),
+    ], sanJose.id).map((property) => property.id),
+    ['prop-1', 'prop-2'],
   );
 });

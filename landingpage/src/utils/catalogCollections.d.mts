@@ -27,6 +27,7 @@ export function selectPublicProperties(properties: readonly Property[]): Propert
 export function selectCollectionProperties(properties: readonly Property[], criteria?: CollectionCriteria): Property[];
 export function getPublicCollection(collectionId: string): PublishedCollection | undefined;
 export function getPublicCollectionByPath(pathname: string): PublishedCollection | undefined;
+export function getBestPublicCollectionForProperty(property: Property): PublishedCollection | undefined;
 export function selectRegisteredCollection(properties: readonly Property[], collectionId: string): Property[];
 export function selectHerediaApartmentRentals(properties: readonly Property[]): Property[];
 export function selectHerediaTwoBedroomRentals(properties: readonly Property[]): Property[];

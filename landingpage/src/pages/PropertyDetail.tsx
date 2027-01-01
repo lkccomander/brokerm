@@ -6,6 +6,7 @@ import Seo from '../components/Seo';
 import ContactForm from '../components/ContactForm';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
+import { getBestPublicCollectionForProperty } from '../utils/catalogCollections.mjs';
 import { getSearchLocationLabel, isCatalogCategoryFilter } from '../utils/catalogSearch';
 import { getPropertyJsonLd, getPropertySeoData } from '../utils/propertySeo.mjs';
 import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
@@ -116,9 +117,14 @@ export default function PropertyDetail() {
   if (searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar') {
     collectionParams.set('ubicacion', searchLocationKey);
   }
-  const collectionPath = `${localizePath('/catalogo', '/en/catalog')}${collectionParams.toString() ? `?${collectionParams.toString()}` : ''}`;
+  const registeredCollection = getBestPublicCollectionForProperty(property);
+  const collectionPath = registeredCollection
+    ? registeredCollection.routes[language]
+    : `${localizePath('/catalogo', '/en/catalog')}${collectionParams.toString() ? `?${collectionParams.toString()}` : ''}`;
   const locationLabel = getSearchLocationLabel(property, isEnglish);
-  const collectionLabel = searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar'
+  const collectionLabel = registeredCollection
+    ? (isEnglish ? `View more options: ${registeredCollection.heading.en}` : `Ver más opciones: ${registeredCollection.heading.es}`)
+    : searchLocationKey && searchLocationKey !== 'ubicacion-por-confirmar'
     ? (isEnglish ? `View more properties in ${locationLabel}` : `Ver más propiedades en ${locationLabel}`)
     : (isEnglish ? 'View more properties in the catalog' : 'Ver más propiedades en el catálogo');
 

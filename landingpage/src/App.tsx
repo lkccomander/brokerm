@@ -10,7 +10,7 @@ import PropertyDetail from './pages/PropertyDetail';
 import PropertyCollection from './pages/PropertyCollection';
 import PropertyInquiry from './pages/PropertyInquiry';
 import { trackPageView } from './utils/analytics';
-import { getPublicCollection } from './utils/catalogCollections.mjs';
+import { PUBLIC_COLLECTIONS } from './utils/catalogCollections.mjs';
 
 function AnalyticsRouteTracker() {
   const location = useLocation();
@@ -23,9 +23,6 @@ function AnalyticsRouteTracker() {
 }
 
 function App() {
-  const herediaApartments = getPublicCollection('heredia-apartment-rentals')!;
-  const herediaTwoBedrooms = getPublicCollection('heredia-two-bedroom-rentals')!;
-
   return (
     <Router>
       <AnalyticsRouteTracker />
@@ -46,10 +43,10 @@ function App() {
         <Route path="/en/properties/" element={<PropertyInquiry />} />
         <Route path="/propiedades/:propertyId" element={<PropertyDetail />} />
         <Route path="/en/properties/:propertyId" element={<PropertyDetail />} />
-        <Route path={herediaApartments.routes.es} element={<PropertyCollection collectionId={herediaApartments.id} />} />
-        <Route path={herediaTwoBedrooms.routes.es} element={<PropertyCollection collectionId={herediaTwoBedrooms.id} />} />
-        <Route path={herediaApartments.routes.en} element={<PropertyCollection collectionId={herediaApartments.id} />} />
-        <Route path={herediaTwoBedrooms.routes.en} element={<PropertyCollection collectionId={herediaTwoBedrooms.id} />} />
+        {PUBLIC_COLLECTIONS.flatMap((collection) => [
+          <Route key={`${collection.id}-es`} path={collection.routes.es} element={<PropertyCollection collectionId={collection.id} />} />,
+          <Route key={`${collection.id}-en`} path={collection.routes.en} element={<PropertyCollection collectionId={collection.id} />} />,
+        ])}
       </Routes>
     </Router>
   );
