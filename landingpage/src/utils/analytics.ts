@@ -27,8 +27,8 @@ export function initializeAnalytics() {
   }
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+  window.gtag = function gtag() {
+    window.dataLayer?.push(arguments);
   };
 
   const existingScript = document.querySelector(`script[data-ga-id="${GA_MEASUREMENT_ID}"]`);
