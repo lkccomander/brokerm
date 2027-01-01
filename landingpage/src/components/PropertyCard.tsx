@@ -4,6 +4,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { getPropertyPriceDisplay } from '../utils/catalogPricing.mjs';
 import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
+import { getPublicCollectionByPath } from '../utils/catalogCollections.mjs';
 
 export interface PropertyCardProps {
   readonly property: Property;
@@ -76,8 +78,20 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
     setShowReelModal(true);
   };
   const openInterestPage = () => {
+    trackEvent('property_inquiry_click', {
+      property_id: property.id,
+      locale: isEnglish ? 'en' : 'es',
+      channel: getPublicCollectionByPath(location.pathname) ? 'collection' : location.pathname.includes('catalog') || location.pathname.includes('catalogo') ? 'catalog' : 'landing',
+    });
     const inquiryPath = localizePath('/propiedades/', '/en/properties/');
     navigate(`${inquiryPath}?propiedad=${encodeURIComponent(property.id)}&origen=landing#contacto`);
+  };
+  const openPropertyDetail = () => {
+    trackEvent('property_detail_open', {
+      property_id: property.id,
+      locale: isEnglish ? 'en' : 'es',
+      channel: getPublicCollectionByPath(location.pathname) ? 'collection' : location.pathname.includes('catalog') || location.pathname.includes('catalogo') ? 'catalog' : 'landing',
+    });
   };
   const thumbnailImage = imageFailed ? (
     <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-surface-container via-surface-container-high to-surface-container px-6 text-center text-on-surface">
@@ -206,10 +220,11 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         </div>
       )}
       <div className="p-8">
-        <h3 className="font-headline text-xl font-bold text-on-surface mb-2"><Link className="hover:text-primary" to={localizePath(`/propiedades/${property.id}/`, `/en/properties/${property.id}/`)}>{localizedTitle}</Link></h3>
+        <h3 className="font-headline text-xl font-bold text-on-surface mb-2"><Link className="hover:text-primary" onClick={openPropertyDetail} to={localizePath(`/propiedades/${property.id}/`, `/en/properties/${property.id}/`)}>{localizedTitle}</Link></h3>
         <Link
           className="mb-5 inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs font-bold uppercase tracking-wide text-primary shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25"
           to={localizePath(`/propiedades/${property.id}/`, `/en/properties/${property.id}/`)}
+          onClick={openPropertyDetail}
           aria-label={isEnglish ? `See full details for ${localizedTitle}` : `Ver la ficha completa de ${localizedTitle}`}
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>

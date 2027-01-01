@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { contactImage } from '../data/mockData';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
+import { trackEvent } from '../utils/analytics';
 
 export interface ContactFormProps {
   readonly className?: string;
@@ -124,6 +125,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '', initia
       form.reset();
       setPhoneNumber('');
       setRequiresFinancing(false);
+      trackEvent('property_inquiry_submitted', {
+        property_id: selectedProperty?.id,
+        locale: isEnglish ? 'en' : 'es',
+        channel: ['landing', 'catalogo', 'detalle'].includes(inquirySource) ? inquirySource : 'site',
+      });
       setStatus({
         type: 'success',
         message: isEnglish ? 'Thank you. Your request was sent and Mike will receive it by email.' : 'Gracias. Su solicitud fue enviada y Mike recibira el mensaje por correo.',

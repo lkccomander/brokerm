@@ -10,6 +10,7 @@ import { getBestPublicCollectionForProperty } from '../utils/catalogCollections.
 import { getSearchLocationLabel, isCatalogCategoryFilter } from '../utils/catalogSearch';
 import { getPropertyJsonLd, getPropertySeoData } from '../utils/propertySeo.mjs';
 import { buildWhatsAppUrl, trackWhatsAppClick } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 
 export default function PropertyDetail() {
   const { propertyId } = useParams<{ propertyId: string }>();
@@ -88,6 +89,11 @@ export default function PropertyDetail() {
     propertySourceUrl: property.sourceUrl,
   };
   const whatsappUrl = buildWhatsAppUrl(whatsappContext, property.contactPhone);
+  const trackInquiryClick = () => trackEvent('property_inquiry_click', {
+    property_id: property.id,
+    locale: isEnglish ? 'en' : 'es',
+    channel: 'property-detail',
+  });
   const imageFailed = failedImageSrc === property.image;
   const propertyImage = imageFailed ? (
     <div className="flex min-h-[360px] h-full w-full flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-surface-container via-surface-container-high to-surface-container px-6 text-center text-on-surface">
@@ -215,7 +221,10 @@ export default function PropertyDetail() {
                 type="button"
                 className="mt-6 flex w-fit rounded-xl bg-primary px-5 py-3 font-bold text-on-primary"
                 aria-expanded={isContactFormOpen}
-                onClick={() => setIsContactFormOpen((open) => !open)}
+                onClick={() => {
+                  if (!isContactFormOpen) trackInquiryClick();
+                  setIsContactFormOpen((open) => !open);
+                }}
               >
                 {isContactFormOpen
                   ? (isEnglish ? 'Close inquiry form' : 'Cerrar formulario')
@@ -305,6 +314,7 @@ export default function PropertyDetail() {
                     className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wide text-on-primary shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
                     onClick={() => {
                       setShowReelModal(false);
+                      trackInquiryClick();
                       setIsContactFormOpen(true);
                     }}
                   >
